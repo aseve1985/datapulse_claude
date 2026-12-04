@@ -5,6 +5,7 @@ import {
   Receipt, Building2, ChevronLeft, ChevronRight, Filter, X, TrendingUp
 } from 'lucide-react';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 import { generateInsights, chatWithData } from '../../services/gemini';
 import MultiSelect from '../ui/MultiSelect';
 import PageLoader from '../PageLoader';
@@ -66,13 +67,14 @@ const TIPO_LABELS: Record<string, string> = {
 function ProveedorChart({ data, color, moneda }: {
   data: ProvStats[]; color: string; moneda: string;
 }) {
+  const k = useChartTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef  = useRef<Chart | null>(null);
 
   useEffect(() => {
     if (!canvasRef.current || data.length === 0) return;
     chartRef.current?.destroy();
-    chartRef.current = new Chart(canvasRef.current, {
+    chartRef.current = k.chart(canvasRef.current, {
       type: 'bar',
       data: {
         labels: data.map(d => d.name.length > 32 ? d.name.slice(0, 32) + '…' : d.name),
@@ -112,7 +114,7 @@ function ProveedorChart({ data, color, moneda }: {
       },
     });
     return () => { chartRef.current?.destroy(); };
-  }, [data, color, moneda]);
+  }, [data, color, moneda, k]);
 
   if (data.length === 0) return (
     <div className="flex items-center justify-center h-32 text-zinc-600 text-sm">Sin datos para el período</div>
@@ -358,19 +360,19 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white">Administración › Pago a Proveedores</h2>
+          <h2 className="text-lg font-bold text-zinc-50">Administración › Pago a Proveedores</h2>
           <p className="text-zinc-500 text-sm mt-0.5">{records.length} registros — {desde} → {hasta}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2">
             <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Desde</span>
             <input type="date" value={desde} onChange={e => setDesde(e.target.value)}
-              className="bg-transparent text-sm text-white outline-none" />
+              className="bg-transparent text-sm text-zinc-50 outline-none" />
           </div>
           <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2">
             <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Hasta</span>
             <input type="date" value={hasta} onChange={e => setHasta(e.target.value)}
-              className="bg-transparent text-sm text-white outline-none" />
+              className="bg-transparent text-sm text-zinc-50 outline-none" />
           </div>
           <button onClick={loadData} disabled={loading}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors">
@@ -400,7 +402,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
             <div className="flex flex-col gap-1.5">
               <div className="flex items-end justify-between">
                 <span className="text-[10px] text-zinc-500 font-bold">ARS</span>
-                <span className="text-lg font-bold text-white leading-none">{fmtNum(kpis.argARS)}</span>
+                <span className="text-lg font-bold text-zinc-50 leading-none">{fmtNum(kpis.argARS)}</span>
               </div>
               {kpis.argUSD > 0 && (
                 <div className="flex items-end justify-between border-t border-slate-800 pt-1.5">
@@ -419,7 +421,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
             <div className="flex flex-col gap-1.5">
               <div className="flex items-end justify-between">
                 <span className="text-[10px] text-zinc-500 font-bold">COP</span>
-                <span className="text-lg font-bold text-white leading-none">{fmtNum(kpis.colCOP)}</span>
+                <span className="text-lg font-bold text-zinc-50 leading-none">{fmtNum(kpis.colCOP)}</span>
               </div>
               {kpis.colUSD > 0 && (
                 <div className="flex items-end justify-between border-t border-slate-800 pt-1.5">
@@ -435,7 +437,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Comprobantes</span>
               <Receipt className="w-3.5 h-3.5 text-zinc-600" />
             </div>
-            <p className="text-2xl font-bold text-white">{kpis.facturas.toLocaleString('es-AR')}</p>
+            <p className="text-2xl font-bold text-zinc-50">{kpis.facturas.toLocaleString('es-AR')}</p>
             {filtered.length !== records.length && (
               <p className="text-[10px] text-zinc-600">de {records.length} totales</p>
             )}
@@ -446,7 +448,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Proveedores</span>
               <Building2 className="w-3.5 h-3.5 text-zinc-600" />
             </div>
-            <p className="text-2xl font-bold text-white">{kpis.proveedores}</p>
+            <p className="text-2xl font-bold text-zinc-50">{kpis.proveedores}</p>
             <p className="text-[10px] text-zinc-600">únicos</p>
           </div>
         </motion.div>
@@ -466,7 +468,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
             <input type="text" value={filterProveedor}
               onChange={e => { setFilterProveedor(e.target.value); setPage(1); }}
               placeholder="Buscar..."
-              className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white placeholder-zinc-500 outline-none hover:border-slate-600 focus:border-indigo-500 transition-colors min-w-[140px]" />
+              className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 placeholder-zinc-500 outline-none hover:border-slate-600 focus:border-indigo-500 transition-colors min-w-[140px]" />
           </div>
           {hasFilters && (
             <div className="flex flex-col gap-1">
@@ -488,7 +490,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-blue-400" />
-                <span className="text-sm font-bold text-white">Análisis IA</span>
+                <span className="text-sm font-bold text-zinc-50">Análisis IA</span>
               </div>
               <button onClick={fetchInsights} disabled={insightsLoading}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-zinc-300 text-xs font-bold rounded-lg border border-slate-700 transition-colors">
@@ -534,7 +536,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
           <div className="bg-slate-900 border border-slate-800 rounded-xl flex flex-col overflow-hidden" style={{ height: 440 }}>
             <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-800 shrink-0">
               <Bot className="w-4 h-4 text-violet-400" />
-              <span className="text-sm font-bold text-white">Chat con los datos</span>
+              <span className="text-sm font-bold text-zinc-50">Chat con los datos</span>
             </div>
             <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
               {chatMessages.length === 0 ? (
@@ -568,7 +570,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSendMessage()}
                 placeholder="Preguntá sobre los gastos..."
                 disabled={records.length === 0 || chatLoading}
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-zinc-50 placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
               <button onClick={handleSendMessage}
                 disabled={!chatInput.trim() || chatLoading || records.length === 0}
                 className="p-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white rounded-xl transition-colors">
@@ -598,13 +600,13 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{fmtDate(r.fecha_creacion)}</td>
                     <td className="px-3 py-2.5 text-zinc-500 text-xs whitespace-nowrap">{fmtDate(r.fecha_vencimiento)}</td>
                     <td className="px-3 py-2.5">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'ARG' ? 'bg-blue-900/40 text-blue-400' : 'bg-amber-900/40 text-amber-400'}`}>{r.pais}</span>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'ARG' ? 'bg-blue-900/40 text-blue-400 light:bg-[#bfdbfe]/40 light:text-[#2563eb]' : 'bg-amber-900/40 text-amber-400'}`}>{r.pais}</span>
                     </td>
-                    <td className="px-3 py-2.5 text-white text-xs whitespace-nowrap">{r.proveedor || '—'}</td>
+                    <td className="px-3 py-2.5 text-zinc-50 text-xs whitespace-nowrap">{r.proveedor || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{r.empresa_facturadora || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-500 text-xs whitespace-nowrap">{r.cuit || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{TIPO_LABELS[r.tipo] || r.tipo || '—'}</td>
-                    <td className="px-3 py-2.5 text-white text-xs font-medium whitespace-nowrap text-right">{fmtNum(parseAmt(r.monto))}</td>
+                    <td className="px-3 py-2.5 text-zinc-50 text-xs font-medium whitespace-nowrap text-right">{fmtNum(parseAmt(r.monto))}</td>
                     <td className="px-3 py-2.5 text-zinc-500 text-xs">{r.moneda && r.moneda !== 'true' ? r.moneda : '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{r.estado || '—'}</td>
                     <td className="px-3 py-2.5">
@@ -650,7 +652,7 @@ export default function AdmGastosProveedoresSubmodule({ userEmail }: Props) {
             <div key={ch.key} className="bg-slate-900 border border-slate-800 rounded-xl p-5">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-4 h-4 text-zinc-500" />
-                <span className="text-sm font-bold text-white">{ch.title}</span>
+                <span className="text-sm font-bold text-zinc-50">{ch.title}</span>
               </div>
               <ProveedorChart data={ch.data} color={ch.color} moneda={ch.moneda} />
             </div>

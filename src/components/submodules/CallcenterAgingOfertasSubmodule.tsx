@@ -98,7 +98,7 @@ export default function CallcenterAgingOfertasSubmodule() {
   return (
     <div className="flex-1 flex flex-col p-6 gap-5 overflow-auto">
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Callcenter › Aging de ofertas</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Callcenter › Aging de ofertas</h2>
         <p className="text-zinc-500 text-sm mt-0.5">
           De las ofertas de renovación vivas en el mes, cuántas convirtieron según la antigüedad de la oferta y cuánto pesa cada tramo en las ventas del mes.
         </p>
@@ -123,7 +123,7 @@ export default function CallcenterAgingOfertasSubmodule() {
           <div className="flex flex-col gap-1">
             <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Mes (cerrado)</span>
             <select value={mes} onChange={e => setMes(e.target.value)} disabled={loading || refreshing}
-              className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500 disabled:opacity-50">
+              className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500 disabled:opacity-50">
               {datos.meses_disponibles.map(m => (
                 <option key={m} value={m}>{fmtMesLargo(m)}{m === datos.ultimo_mes_cerrado ? ' (último cerrado)' : ''}</option>
               ))}
@@ -198,7 +198,7 @@ export default function CallcenterAgingOfertasSubmodule() {
           {/* Tabla por tramo */}
           <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
             <div className="p-4 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white">Conversión por aging de la oferta · {NOMBRE_PAIS[pais]} · {mesLargo}</h3>
+              <h3 className="text-sm font-bold text-zinc-50">Conversión por aging de la oferta · {NOMBRE_PAIS[pais]} · {mesLargo}</h3>
               <p className="text-[11px] text-zinc-500 mt-0.5">
                 Indicador principal: subtotal hasta 180 días. Las ofertas de más de 180 días se muestran aparte porque casi no convierten y diluyen la tasa.
               </p>
@@ -227,7 +227,7 @@ export default function CallcenterAgingOfertasSubmodule() {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex flex-col gap-0.5 flex-1 min-w-[260px]">
-                <h3 className="text-sm font-bold text-white">Renovadores no vendidos · {NOMBRE_PAIS[pais]} · {mesLargo}</h3>
+                <h3 className="text-sm font-bold text-zinc-50">Renovadores no vendidos · {NOMBRE_PAIS[pais]} · {mesLargo}</h3>
                 <p className="text-[11px] text-zinc-500">
                   Renovadores con oferta viva en el mes que no compraron en el mes ni después del cierre: hoy siguen sin
                   comprar ({fmtNum(tabla.aExportar)}). Base a nivel lead con monto de la oferta, monto increased, teléfono
@@ -300,7 +300,7 @@ function Tarjeta({ titulo, valor, sub, destacado }: { titulo: string; valor: str
   return (
     <div className={`flex flex-col gap-1.5 p-4 rounded-xl border ${destacado ? 'bg-indigo-950/40 border-indigo-700/60' : 'bg-slate-900 border-slate-800'}`}>
       <span className={`text-[10px] font-bold uppercase tracking-wider ${destacado ? 'text-indigo-300' : 'text-zinc-500'}`}>{titulo}</span>
-      <span className={`font-bold tabular-nums ${destacado ? 'text-3xl text-white' : 'text-2xl text-zinc-200'}`}>{valor}</span>
+      <span className={`font-bold tabular-nums ${destacado ? 'text-3xl text-zinc-50' : 'text-2xl text-zinc-200'}`}>{valor}</span>
       {sub && <span className="text-[11px] text-zinc-500">{sub}</span>}
     </div>
   );
@@ -308,8 +308,8 @@ function Tarjeta({ titulo, valor, sub, destacado }: { titulo: string; valor: str
 
 /** Estilo por tipo: subtotal destacado (indicador principal); +180 y total atenuados (secundarios); control en rojo. */
 const ESTILO_FILA: Record<FilaTabla['tipo'], { tr: string; td: string; conv: string }> = {
-  tramo:    { tr: 'border-b border-slate-800/50', td: 'text-zinc-300', conv: 'font-bold text-white' },
-  subtotal: { tr: 'border-y-2 border-indigo-700/60 bg-indigo-950/40', td: 'font-bold text-white', conv: 'font-bold text-white text-base' },
+  tramo:    { tr: 'border-b border-slate-800/50', td: 'text-zinc-300', conv: 'font-bold text-zinc-50' },
+  subtotal: { tr: 'border-y-2 border-indigo-700/60 bg-indigo-950/40', td: 'font-bold text-zinc-50', conv: 'font-bold text-zinc-50 text-base' },
   mas180:   { tr: 'border-b border-slate-800/50', td: 'text-zinc-500', conv: 'text-zinc-500' },
   total:    { tr: 'border-b border-slate-800/50', td: 'text-zinc-500 italic', conv: 'text-zinc-500 italic' },
   control:  { tr: 'bg-rose-950/30', td: 'text-rose-300', conv: 'text-rose-300' },

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Loader2, AlertCircle, RefreshCcw, Info } from 'lucide-react';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 import DualScroll from '../ui/DualScroll';
 import PageLoader from '../PageLoader';
 import { fetchUpgradeOferta, refreshUpgradeOferta, type UpgradeOfertaResponse } from '../../services/api';
@@ -107,7 +108,7 @@ export default function CallcenterUpgradeOfertaSubmodule({ onSelectDetalle }: Pr
   return (
     <div className="flex-1 flex flex-col p-6 gap-5 overflow-auto">
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Callcenter › Upgrade de oferta</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Callcenter › Upgrade de oferta</h2>
         <p className="text-zinc-500 text-sm mt-0.5">
           ¿Se usa el upgrade de oferta? Ofertas con upgrade disponible, cuántas lo tomaron y el impacto sobre el tope (motor → monto ajustado). Por fecha de creación de la oferta, a día vencido.
         </p>
@@ -119,7 +120,7 @@ export default function CallcenterUpgradeOfertaSubmodule({ onSelectDetalle }: Pr
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">País</span>
           <select value={pais} onChange={e => setPais(e.target.value as Pais)}
-            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500">
             {PAISES.map(p => <option key={p} value={p}>{NOMBRE_PAIS[p]}</option>)}
           </select>
         </div>
@@ -143,11 +144,11 @@ export default function CallcenterUpgradeOfertaSubmodule({ onSelectDetalle }: Pr
             <div className="flex flex-wrap items-center gap-2">
               <input type="date" value={desdeEf} min={minPais} max={hastaEf}
                 onChange={e => e.target.value && setDesde(e.target.value)}
-                className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500 [color-scheme:dark]" />
+                className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500 [color-scheme:dark]" />
               <span className="text-zinc-600 text-xs">a</span>
               <input type="date" value={hastaEf} min={desdeEf} max={maxPais}
                 onChange={e => e.target.value && setHasta(e.target.value)}
-                className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500 [color-scheme:dark]" />
+                className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500 [color-scheme:dark]" />
               <div className="flex rounded-lg border border-slate-700 overflow-hidden">
                 {presets.map(p => {
                   const activo = desdeEf === p.desde && hastaEf === maxPais;
@@ -220,7 +221,7 @@ export default function CallcenterUpgradeOfertaSubmodule({ onSelectDetalle }: Pr
                 : undefined}
               onClick={clickable ? () => seleccionar({ segmentos: segs.filter(s => s === 'tomado_completo' || s === 'tomado_parcial') }) : undefined}>
               <span className="text-xs text-zinc-300 tabular-nums">
-                Completos <b className="text-white">{fmtNum(t.completos)}</b> · Parciales <b className="text-white">{fmtNum(t.parciales)}</b>
+                Completos <b className="text-zinc-50">{fmtNum(t.completos)}</b> · Parciales <b className="text-zinc-50">{fmtNum(t.parciales)}</b>
               </span>
             </Tarjeta>
             <Tarjeta titulo="% de uso del upgrade" valor={fmtPct(tasa(t.tomados, t.disponibles))} destacado
@@ -232,7 +233,7 @@ export default function CallcenterUpgradeOfertaSubmodule({ onSelectDetalle }: Pr
                 ? `${fmtNum(t.tomados - t.tomadosConTope)} tomados sin dato del motor (excluidos)`
                 : 'Inicial: motor · ajustado: oferta actual · completos y parciales'}>
               {iniProm === null || ajProm === null ? <span className="text-sm text-zinc-500">—</span> : (
-                <span className="text-sm font-bold text-white tabular-nums whitespace-nowrap">
+                <span className="text-sm font-bold text-zinc-50 tabular-nums whitespace-nowrap">
                   {fmtMonto(iniProm, pais)} → {fmtMonto(ajProm, pais)}{' '}
                   <span className="text-emerald-400 text-xs">(+{fmtPct(tasa(ajProm - iniProm, iniProm))})</span>
                 </span>
@@ -317,7 +318,7 @@ function Tarjeta({ titulo, valor, sub, destacado, onClick, children }: {
     <Comp onClick={onClick}
       className={`text-left flex flex-col gap-1.5 p-4 rounded-xl border ${destacado ? 'bg-indigo-950/30 border-indigo-800/50' : 'bg-slate-900 border-slate-800'} ${onClick ? 'hover:border-indigo-500 transition-colors' : ''}`}>
       <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{titulo}</span>
-      {valor !== undefined && <span className="text-2xl font-bold text-white tabular-nums">{valor}</span>}
+      {valor !== undefined && <span className="text-2xl font-bold text-zinc-50 tabular-nums">{valor}</span>}
       {children && <div className="flex flex-col gap-1">{children}</div>}
       {sub && <span className="text-[11px] text-zinc-500">{sub}</span>}
     </Comp>
@@ -339,7 +340,7 @@ function Tabla({ titulo, nota, columnas, children }: { titulo: string; nota?: st
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
       className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
       <div className="p-4 border-b border-slate-800">
-        <h3 className="text-sm font-bold text-white">{titulo}</h3>
+        <h3 className="text-sm font-bold text-zinc-50">{titulo}</h3>
         {nota && <p className="text-[11px] text-zinc-500 mt-0.5">{nota}</p>}
       </div>
       <DualScroll maxHeight="60vh">
@@ -360,7 +361,7 @@ function Tabla({ titulo, nota, columnas, children }: { titulo: string; nota?: st
 
 function Td({ children, izq, fuerte }: { children: ReactNode; izq?: boolean; fuerte?: boolean }) {
   return (
-    <td className={`px-3 py-2.5 text-xs whitespace-nowrap tabular-nums ${izq ? 'text-left' : 'text-right'} ${fuerte ? 'font-bold text-white' : 'text-zinc-300'}`}>
+    <td className={`px-3 py-2.5 text-xs whitespace-nowrap tabular-nums ${izq ? 'text-left' : 'text-right'} ${fuerte ? 'font-bold text-zinc-50' : 'text-zinc-300'}`}>
       {children}
     </td>
   );
@@ -370,13 +371,14 @@ function Td({ children, izq, fuerte }: { children: ReactNode; izq?: boolean; fue
 function GraficoDiario({ titulo, fechas, valores, color }: {
   titulo: string; fechas: string[]; valores: number[]; color: string;
 }) {
+  const k = useChartTheme();
   const ref = useRef<HTMLCanvasElement>(null);
   const inst = useRef<Chart | null>(null);
 
   useEffect(() => {
     inst.current?.destroy();
     if (!ref.current || fechas.length === 0) return;
-    inst.current = new Chart(ref.current, {
+    inst.current = k.chart(ref.current, {
       type: 'bar',
       data: {
         labels: fechas.map(fmtDiaCorto),
@@ -409,11 +411,11 @@ function GraficoDiario({ titulo, fechas, valores, color }: {
       },
     });
     return () => { inst.current?.destroy(); };
-  }, [fechas, valores, color, titulo]);
+  }, [fechas, valores, color, titulo, k]);
 
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
-      <h3 className="text-sm font-bold text-white mb-2">{titulo}</h3>
+      <h3 className="text-sm font-bold text-zinc-50 mb-2">{titulo}</h3>
       <div className="h-64"><canvas ref={ref} role="img" aria-label={titulo} /></div>
     </div>
   );

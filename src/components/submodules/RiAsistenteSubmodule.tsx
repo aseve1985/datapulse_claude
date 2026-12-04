@@ -29,7 +29,7 @@ function ResourceCard({ title, description, href, badge, badgeColor = 'bg-slate-
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-bold text-white">{title}</span>
+          <span className="text-sm font-bold text-zinc-50">{title}</span>
           {badge && (
             <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${badgeColor}`}>
               {badge}
@@ -54,7 +54,7 @@ export default function RiAsistenteSubmodule() {
     <div className="flex-1 flex flex-col p-6 gap-6 overflow-auto">
 
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Riesgos › Políticas de Riesgo</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Riesgos › Políticas de Riesgo</h2>
         <p className="text-zinc-500 text-sm mt-0.5">Recursos, políticas y herramientas del área de Riesgos</p>
       </motion.div>
 

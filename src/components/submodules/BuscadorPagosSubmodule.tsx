@@ -170,7 +170,7 @@ export default function BuscadorPagosSubmodule() {
         className="bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-4"
       >
         <div>
-          <h2 className="text-lg font-bold text-white">Buscador de Pagos</h2>
+          <h2 className="text-lg font-bold text-zinc-50">Buscador de Pagos</h2>
           <p className="text-zinc-500 text-sm mt-0.5">Ingresá el identificador del cliente para ver todos sus registros en cobranzas.</p>
         </div>
 
@@ -185,7 +185,7 @@ export default function BuscadorPagosSubmodule() {
                   className={`px-4 py-1.5 rounded-lg text-sm font-bold border transition-all ${
                     country === c
                       ? 'bg-indigo-600 border-indigo-500 text-white'
-                      : 'bg-slate-800 border-slate-700 text-zinc-400 hover:border-zinc-500 hover:text-white'
+                      : 'bg-slate-800 border-slate-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-50'
                   }`}
                 >
                   {c}
@@ -203,7 +203,7 @@ export default function BuscadorPagosSubmodule() {
               onChange={e => { if (/^\d*$/.test(e.target.value)) setInputValue(e.target.value); }}
               onKeyDown={e => { if (e.key === 'Enter' && !loading && inputValue) handleSearch(); }}
               placeholder={`Ingresar ${label}...`}
-              className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-zinc-600"
+              className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-zinc-50 text-sm focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-zinc-600"
             />
           </div>
 
@@ -272,13 +272,13 @@ export default function BuscadorPagosSubmodule() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-4 flex-wrap">
               <span className="text-sm text-zinc-400">
-                <span className="font-bold text-white">{displayResults.length}</span>{' '}
-                de <span className="font-bold text-white">{results.length}</span> registros
+                <span className="font-bold text-zinc-50">{displayResults.length}</span>{' '}
+                de <span className="font-bold text-zinc-50">{results.length}</span> registros
               </span>
               <div className="flex gap-3">
                 <div className="px-3 py-1 bg-slate-800 border border-slate-700 rounded-lg">
                   <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Cantidad pagos</p>
-                  <p className="text-sm font-bold text-white">{displayResults.length}</p>
+                  <p className="text-sm font-bold text-zinc-50">{displayResults.length}</p>
                 </div>
                 <div className="px-3 py-1 bg-slate-800 border border-slate-700 rounded-lg">
                   <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Total monto</p>

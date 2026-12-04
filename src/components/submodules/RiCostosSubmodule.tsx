@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { AlertCircle, RefreshCcw, Filter } from 'lucide-react';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 import MultiSelect from '../ui/MultiSelect';
 import PageLoader from '../PageLoader';
 
@@ -155,7 +156,7 @@ function buildGastoPorProveedorSeries(detalle: GastoRow[]) {
 // Draws the stack's total above each bar group — a local (per-chart) Chart.js
 // plugin instead of an external datalabels dependency. Assumes all-non-negative
 // stacked values, so the last dataset drawn is always the topmost segment.
-function totalLabelPlugin(totales: number[]) {
+function totalLabelPlugin(totales: number[], color: string) {
   return {
     id: 'totalLabel',
     afterDatasetsDraw(chart: Chart) {
@@ -166,7 +167,7 @@ function totalLabelPlugin(totales: number[]) {
       const ctx = chart.ctx;
       ctx.save();
       ctx.font = '600 10px sans-serif';
-      ctx.fillStyle = '#e2e8f5';
+      ctx.fillStyle = color;
       ctx.textAlign = 'center';
       meta.data.forEach((bar: any, index: number) => {
         const total = totales[index];
@@ -179,6 +180,7 @@ function totalLabelPlugin(totales: number[]) {
 }
 
 export default function RiCostosSubmodule() {
+  const k = useChartTheme();
   const [detalleGasto, setDetalleGasto] = useState<GastoRow[]>([]);
   const [resumenMensual, setResumenMensual] = useState<ResumenMensual[]>([]);
   const [loading, setLoading] = useState(true);
@@ -291,7 +293,7 @@ export default function RiCostosSubmodule() {
       Bureaus: 'rgba(245,158,11,.82)',
       Otros: 'rgba(139,92,246,.82)',
     };
-    chartGastoInst.current = new Chart(chartGastoRef.current, {
+    chartGastoInst.current = k.chart(chartGastoRef.current, {
       type: 'bar',
       data: {
         labels: gastoPorCategoria.meses.map(formatMesLabel),
@@ -303,7 +305,7 @@ export default function RiCostosSubmodule() {
           borderSkipped: false,
         })),
       },
-      plugins: [totalLabelPlugin(gastoPorCategoria.totales)],
+      plugins: [totalLabelPlugin(gastoPorCategoria.totales, k.text('#e2e8f5'))],
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -322,12 +324,12 @@ export default function RiCostosSubmodule() {
       },
     });
     return () => { chartGastoInst.current?.destroy(); };
-  }, [gastoPorCategoria]);
+  }, [gastoPorCategoria, k]);
 
   useEffect(() => {
     if (!chartProveedorRef.current) return;
     chartProveedorInst.current?.destroy();
-    chartProveedorInst.current = new Chart(chartProveedorRef.current, {
+    chartProveedorInst.current = k.chart(chartProveedorRef.current, {
       type: 'bar',
       data: {
         labels: gastoPorProveedor.meses.map(formatMesLabel),
@@ -339,7 +341,7 @@ export default function RiCostosSubmodule() {
           borderSkipped: false,
         })),
       },
-      plugins: [totalLabelPlugin(gastoPorProveedor.totales)],
+      plugins: [totalLabelPlugin(gastoPorProveedor.totales, k.text('#e2e8f5'))],
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -358,13 +360,13 @@ export default function RiCostosSubmodule() {
       },
     });
     return () => { chartProveedorInst.current?.destroy(); };
-  }, [gastoPorProveedor]);
+  }, [gastoPorProveedor, k]);
 
   useEffect(() => {
     if (!chartCpRef.current) return;
     chartCpInst.current?.destroy();
     const labels = resumenFiltradoConMes.map(r => formatMesLabel(r.mes));
-    chartCpInst.current = new Chart(chartCpRef.current, {
+    chartCpInst.current = k.chart(chartCpRef.current, {
       type: 'line',
       data: {
         labels,
@@ -392,7 +394,7 @@ export default function RiCostosSubmodule() {
       },
     });
     return () => { chartCpInst.current?.destroy(); };
-  }, [resumenFiltradoConMes]);
+  }, [resumenFiltradoConMes, k]);
 
   if (loading) {
     return (
@@ -417,7 +419,7 @@ export default function RiCostosSubmodule() {
       {/* Header */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h2 className="text-base font-bold text-white">Costos</h2>
+          <h2 className="text-base font-bold text-zinc-50">Costos</h2>
           <p className="text-xs text-zinc-500 mt-0.5">Gasto operativo de Riesgo y costo por lead/motor/oferta/venta</p>
         </div>
         <div className="flex items-center gap-2">
@@ -442,7 +444,7 @@ export default function RiCostosSubmodule() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Gasto último mes cerrado</span>
-          <p className="text-xl font-bold text-white">{fmtUsd(ultimoCerrado?.gastoTotalUsd ?? null)}</p>
+          <p className="text-xl font-bold text-zinc-50">{fmtUsd(ultimoCerrado?.gastoTotalUsd ?? null)}</p>
           {paisFiltro !== 'AMBOS' && <p className="text-xs text-zinc-500">{fmtLocal(ultimoCerrado?.gastoTotalLocal ?? null, paisFiltro)}</p>}
           {deltaGasto !== null && (
             <p className={`text-[10px] font-bold ${deltaGasto > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
@@ -452,27 +454,27 @@ export default function RiCostosSubmodule() {
         </div>
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">CPL (costo por lead)</span>
-          <p className="text-xl font-bold text-white">{fmtUsdUnit(ultimoCerrado?.cplUsd ?? null)}</p>
+          <p className="text-xl font-bold text-zinc-50">{fmtUsdUnit(ultimoCerrado?.cplUsd ?? null)}</p>
           {paisFiltro !== 'AMBOS' && <p className="text-xs text-zinc-500">{fmtLocal(ultimoCerrado?.cplLocal ?? null, paisFiltro)}</p>}
         </div>
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">CPR (costo por motor)</span>
-          <p className="text-xl font-bold text-white">{fmtUsdUnit(ultimoCerrado?.cprUsd ?? null)}</p>
+          <p className="text-xl font-bold text-zinc-50">{fmtUsdUnit(ultimoCerrado?.cprUsd ?? null)}</p>
           {paisFiltro !== 'AMBOS' && <p className="text-xs text-zinc-500">{fmtLocal(ultimoCerrado?.cprLocal ?? null, paisFiltro)}</p>}
         </div>
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">CPO (costo por oferta)</span>
-          <p className="text-xl font-bold text-white">{fmtUsdUnit(ultimoCerrado?.cpoUsd ?? null)}</p>
+          <p className="text-xl font-bold text-zinc-50">{fmtUsdUnit(ultimoCerrado?.cpoUsd ?? null)}</p>
           {paisFiltro !== 'AMBOS' && <p className="text-xs text-zinc-500">{fmtLocal(ultimoCerrado?.cpoLocal ?? null, paisFiltro)}</p>}
         </div>
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">CPV (costo por venta)</span>
-          <p className="text-xl font-bold text-white">{fmtUsdUnit(ultimoCerrado?.cpvUsd ?? null)}</p>
+          <p className="text-xl font-bold text-zinc-50">{fmtUsdUnit(ultimoCerrado?.cpvUsd ?? null)}</p>
           {paisFiltro !== 'AMBOS' && <p className="text-xs text-zinc-500">{fmtLocal(ultimoCerrado?.cpvLocal ?? null, paisFiltro)}</p>}
         </div>
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-col gap-2">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Último mes con costo</span>
-          <p className="text-xl font-bold text-white">{ultimoCerrado ? formatMesLabel(ultimoCerrado.mes) : '—'}</p>
+          <p className="text-xl font-bold text-zinc-50">{ultimoCerrado ? formatMesLabel(ultimoCerrado.mes) : '—'}</p>
         </div>
         {mesEnCurso && (
           <div className="bg-slate-900 border border-dashed border-slate-700 rounded-xl p-4 flex flex-col gap-2 col-span-2 md:col-span-3 lg:col-span-6">
@@ -480,10 +482,10 @@ export default function RiCostosSubmodule() {
               Mes en curso — {formatMesLabel(mesEnCurso.mes)} (sin costo cargado todavía)
             </span>
             <div className="flex gap-6 text-xs text-zinc-400 flex-wrap">
-              <span>Leads: <strong className="text-white">{mesEnCurso.cantidadLeads.toLocaleString('es-AR')}</strong></span>
-              <span>Motor: <strong className="text-white">{mesEnCurso.cantidadMotor.toLocaleString('es-AR')}</strong></span>
-              <span>Ofertas: <strong className="text-white">{mesEnCurso.cantidadOfertas.toLocaleString('es-AR')}</strong></span>
-              <span>Ventas: <strong className="text-white">{mesEnCurso.cantidadVentasNetas.toLocaleString('es-AR')}</strong></span>
+              <span>Leads: <strong className="text-zinc-50">{mesEnCurso.cantidadLeads.toLocaleString('es-AR')}</strong></span>
+              <span>Motor: <strong className="text-zinc-50">{mesEnCurso.cantidadMotor.toLocaleString('es-AR')}</strong></span>
+              <span>Ofertas: <strong className="text-zinc-50">{mesEnCurso.cantidadOfertas.toLocaleString('es-AR')}</strong></span>
+              <span>Ventas: <strong className="text-zinc-50">{mesEnCurso.cantidadVentasNetas.toLocaleString('es-AR')}</strong></span>
             </div>
           </div>
         )}

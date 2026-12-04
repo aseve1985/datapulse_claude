@@ -4,6 +4,7 @@ import { RefreshCcw, Loader2, AlertCircle, ChevronDown, ChevronLeft, ChevronRigh
 import ReactMarkdown from 'react-markdown';
 import { Chart, registerables } from 'chart.js';
 import { chatWithData } from '../../services/gemini';
+import { useTheme } from '../../theme';
 Chart.register(...registerables);
 import {
   ROWS_AR_REAL, ROWS_AR_PROY, ROWS_CO_REAL, ROWS_CO_PROY,
@@ -40,11 +41,24 @@ const FUENTE_LABELS: Record<string, string> = {
   coOriginaciones: 'Originaciones (S3) Colombia',
 };
 
+// Colores de la interfaz: variables CSS definidas en src/index.css (--ff-*), que cambian con el tema.
+// No sirven para Chart.js (canvas no resuelve var()): el gráfico usa FF_CHART.
 const C = {
-  bg: '#060d1c', bgCard: '#0c1528', bgCard2: '#111e35', border: '#1a2845', border2: '#243558',
-  txt: '#e2e8f5', txt2: '#7a90b0', txt3: '#3d5070',
-  greenL: '#34d399', redL: '#fb7185', amberL: '#fcd34d', blueL: '#60a5fa', green: '#10b981', amber: '#f59e0b',
+  bg: 'var(--ff-bg)', bgCard: 'var(--ff-card)', bgCard2: 'var(--ff-card2)', border: 'var(--ff-border)', border2: 'var(--ff-border2)',
+  txt: 'var(--ff-txt)', txt2: 'var(--ff-txt2)', txt3: 'var(--ff-txt3)',
+  greenL: 'var(--ff-green)', redL: 'var(--ff-red)', amberL: 'var(--ff-amber)', blueL: 'var(--ff-blue)', green: '#10b981', amber: '#f59e0b',
+  violet: 'var(--ff-violet)',
+  // Botón "Actualizar" (interfaz): en claro toma la marca; blueL queda para el dato "Proy:".
+  accent: 'var(--ff-accent)', accentBg: 'var(--ff-accent-bg)', accentBorder: 'var(--ff-accent-border)',
 };
+
+// Colores del gráfico de ratios (Chart.js dibuja en canvas: necesita colores reales, no var()).
+// Oscuro = los valores de siempre. Claro = paleta de Anticipo (grilla y ticks como en Recharts);
+// rojo, amarillo y verde son datos y conservan su semántica (verde = positivo, emerald-700).
+const FF_CHART = {
+  dark:  { tick: '#3d5070', grid: 'rgba(26,40,69,0.8)', red: '#f43f5e', yellow: '#f59e0b', green: '#10b981', highlight: '#fff' },
+  light: { tick: '#5E5D5D', grid: '#E4EFEA',            red: '#e11d48', yellow: '#d97706', green: '#047857', highlight: '#0D4029' },
+} as const;
 
 const card: CSSProperties = { background: C.bgCard, border: `1px solid ${C.border}`, borderRadius: 12, position: 'relative', overflow: 'hidden' };
 const mono: CSSProperties = { fontVariantNumeric: 'tabular-nums' };
@@ -91,6 +105,7 @@ interface PaisData {
 const PROV_PAGE_SIZE = 25;
 
 export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: string }) {
+  const { isLight } = useTheme();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dataAr, setDataAr] = useState<PaisData | null>(null);
@@ -406,10 +421,11 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
   useEffect(() => {
     chartRatioInst.current?.destroy();
     if (!chartRatioRef.current || ratiosChart.length === 0) return;
+    const P = isLight ? FF_CHART.light : FF_CHART.dark;
 
     const colorPorRatio = (r: number) => {
       const est = rcT(r, pais);
-      return est.cls === 'sem-red' ? '#f43f5e' : est.cls === 'sem-yellow' ? '#f59e0b' : '#10b981';
+      return est.cls === 'sem-red' ? P.red : est.cls === 'sem-yellow' ? P.yellow : P.green;
     };
 
     chartRatioInst.current = new Chart(chartRatioRef.current, {
@@ -419,7 +435,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
         datasets: [{
           data: ratiosChart.map(r => r.ratio),
           backgroundColor: ratiosChart.map(r => colorPorRatio(r.ratio)),
-          borderColor: ratiosChart.map((_, i) => i === indiceResaltado ? '#fff' : 'transparent'),
+          borderColor: ratiosChart.map((_, i) => i === indiceResaltado ? P.highlight : 'transparent'),
           borderWidth: ratiosChart.map((_, i) => i === indiceResaltado ? 2 : 0),
           borderRadius: 5,
         } as any],
@@ -432,14 +448,14 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
           tooltip: { callbacks: { label: (c: any) => ` ${c.raw.toFixed(1)}%` } },
         },
         scales: {
-          x: { ticks: { color: C.txt3, font: { size: 10 } }, grid: { color: 'rgba(26,40,69,0.8)' } },
-          y: { ticks: { color: C.txt3, font: { size: 10 }, callback: (v: any) => `${v}%` }, grid: { color: 'rgba(26,40,69,0.8)' } },
+          x: { ticks: { color: P.tick, font: { size: 10 } }, grid: { color: P.grid } },
+          y: { ticks: { color: P.tick, font: { size: 10 }, callback: (v: any) => `${v}%` }, grid: { color: P.grid } },
         },
       },
     });
 
     return () => { chartRatioInst.current?.destroy(); };
-  }, [ratiosChart, indiceResaltado, pais]);
+  }, [ratiosChart, indiceResaltado, pais, isLight]);
 
   if (loading) return (
     <PageLoader message="Cargando datos de flujo financiero..." />
@@ -451,7 +467,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
         <AlertCircle style={{ width: 40, height: 40, color: C.redL }} />
         <p style={{ color: C.txt, fontWeight: 700 }}>Error al cargar datos</p>
         <p style={{ color: C.txt2, fontSize: 13 }}>{error}</p>
-        <button onClick={() => fetchData(true)} style={{ padding: '8px 16px', background: 'rgba(59,130,246,.15)', border: '1px solid rgba(59,130,246,.3)', borderRadius: 8, color: C.blueL, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+        <button onClick={() => fetchData(true)} style={{ padding: '8px 16px', background: C.accentBg, border: `1px solid ${C.accentBorder}`, borderRadius: 8, color: C.accent, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
           <RefreshCcw size={14} /> Reintentar
         </button>
       </div>
@@ -461,7 +477,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
   return (
     <div style={{ background: C.bg, minHeight: '100%', flex: 1, fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif', color: C.txt }}>
       {/* ── HEADER ── */}
-      <div style={{ background: 'linear-gradient(135deg,#07102a 0%,#0c1a3a 100%)', borderBottom: `1px solid ${C.border}`, padding: '0 24px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100 }}>
+      <div style={{ background: 'linear-gradient(135deg,var(--ff-header-from) 0%,var(--ff-header-to) 100%)', borderBottom: `1px solid ${C.border}`, padding: '0 24px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{ width: 38, height: 38, background: 'linear-gradient(135deg,#3b82f6,#7c3aed)', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 900, color: '#fff', flexShrink: 0 }}>G</div>
           <div style={{ lineHeight: 1 }}>
@@ -793,7 +809,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
             {/* Chat con los datos */}
             <div style={{ ...card, display: 'flex', flexDirection: 'column', height: 440, marginBottom: 32 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 18px', borderBottom: `1px solid ${C.border}`, flexShrink: 0 }}>
-                <Bot size={16} style={{ color: '#a78bfa' }} />
+                <Bot size={16} style={{ color: C.violet }} />
                 <span style={{ fontSize: 13, fontWeight: 700, color: C.txt }}>Chat con los datos</span>
                 <span style={{ fontSize: 10.5, color: C.txt3 }}>· Cashflow {selYear} {pais === 'AR' ? 'Argentina' : 'Colombia'}</span>
               </div>
@@ -806,7 +822,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
                   </div>
                 ) : chatMessages.map((msg, i) => (
                   <div key={i} style={{ display: 'flex', gap: 10, justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
-                    {msg.role === 'model' && <Bot size={18} style={{ color: '#a78bfa', flexShrink: 0, marginTop: 2 }} />}
+                    {msg.role === 'model' && <Bot size={18} style={{ color: C.violet, flexShrink: 0, marginTop: 2 }} />}
                     <div className={msg.role === 'model' ? 'markdown-body prose prose-sm prose-invert max-w-none' : undefined}
                       style={{ maxWidth: '85%', padding: '8px 12px', borderRadius: 12, fontSize: 12, lineHeight: 1.55, whiteSpace: msg.role === 'user' ? 'pre-wrap' : undefined, background: msg.role === 'user' ? '#2563eb' : C.bgCard2, color: msg.role === 'user' ? '#fff' : C.txt }}>
                       {msg.role === 'model' ? <ReactMarkdown>{msg.content}</ReactMarkdown> : msg.content}
@@ -816,7 +832,7 @@ export default function FlujoFinancieroSubmodule({ userEmail }: { userEmail?: st
                 ))}
                 {chatLoading && (
                   <div style={{ display: 'flex', gap: 10 }}>
-                    <Bot size={18} style={{ color: '#a78bfa', flexShrink: 0 }} />
+                    <Bot size={18} style={{ color: C.violet, flexShrink: 0 }} />
                     <div style={{ background: C.bgCard2, borderRadius: 12, padding: '8px 12px' }}>
                       <Loader2 size={14} style={{ color: C.txt2 }} className="animate-spin" />
                     </div>

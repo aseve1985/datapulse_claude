@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ShieldCheck, LogIn, ArrowRight, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 interface LoginViewProps {
   onLogin: () => void;
@@ -21,6 +22,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center relative overflow-hidden px-6">
+      <ThemeToggle floating />
       {/* Immersive Background */}
       <div className="absolute inset-0 z-0">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] animate-pulse" />
@@ -40,7 +42,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
         </div>
 
         {/* Content */}
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+        <h1 className="text-5xl md:text-7xl font-bold text-zinc-50 mb-6 tracking-tight">
           DataPulse <span className="text-blue-500">Libgot</span>
         </h1>
         
@@ -72,7 +74,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
               `width=${width},height=${height},left=${left},top=${top},status=no,menubar=no,toolbar=no`
             );
           }}
-          className="group relative inline-flex items-center gap-3 px-10 py-5 bg-blue-600/10 border border-blue-500/30 rounded-2xl text-white font-bold text-lg transition-all hover:border-blue-400 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]"
+          className="group relative inline-flex items-center gap-3 px-10 py-5 bg-blue-600/10 border border-blue-500/30 rounded-2xl text-zinc-50 font-bold text-lg transition-all hover:border-blue-400 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]"
         >
           <LogIn size={22} className="text-blue-400" />
           <span>Iniciar Sesión con SSO</span>
@@ -96,7 +98,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
                 id="test-email-input"
                 placeholder="email@libgot.com"
                 defaultValue={new URLSearchParams(window.location.search).get('test_email') || ''}
-                className="bg-slate-900/50 border border-blue-500/20 rounded-xl px-4 py-2 text-sm text-white placeholder:text-zinc-700 focus:outline-none focus:border-blue-500/50 transition-colors"
+                className="bg-slate-900/50 border border-blue-500/20 rounded-xl px-4 py-2 text-sm text-zinc-50 placeholder:text-zinc-700 focus:outline-none focus:border-blue-500/50 transition-colors"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     const email = (e.currentTarget as HTMLInputElement).value;
@@ -122,7 +124,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
                       window.history.pushState({}, '', url.toString());
                       onLogin(); // This will trigger a reload or re-check
                     }}
-                    className="px-3 bg-slate-800 hover:bg-slate-700 text-zinc-500 hover:text-white text-xs font-bold py-2 rounded-xl transition-colors border border-slate-700"
+                    className="px-3 bg-slate-800 hover:bg-slate-700 text-zinc-500 hover:text-zinc-50 text-xs font-bold py-2 rounded-xl transition-colors border border-slate-700"
                     title="Limpiar Simulación"
                   >
                     <X size={14} />
@@ -140,12 +142,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onSimulate }) => 
         <div className="mt-16 flex items-center justify-center gap-8 opacity-40">
           <div className="flex flex-col items-center gap-1">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-400">Seguridad</span>
-            <span className="text-[9px] font-medium text-white">Google IAP Protected</span>
+            <span className="text-[9px] font-medium text-zinc-50">Google IAP Protected</span>
           </div>
           <div className="w-px h-8 bg-zinc-800" />
           <div className="flex flex-col items-center gap-1">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-400">Acceso</span>
-            <span className="text-[9px] font-medium text-white">Single Sign-On</span>
+            <span className="text-[9px] font-medium text-zinc-50">Single Sign-On</span>
           </div>
         </div>
       </motion.div>

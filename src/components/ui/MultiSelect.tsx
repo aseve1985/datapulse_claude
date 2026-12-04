@@ -52,7 +52,7 @@ export default function MultiSelect({
           open ? 'border-indigo-500' : 'border-slate-700 hover:border-slate-600'
         }`}
       >
-        <span className={`truncate ${value.length === 0 ? 'text-zinc-500' : 'text-white'}`}>{displayText}</span>
+        <span className={`truncate ${value.length === 0 ? 'text-zinc-500' : 'text-zinc-50'}`}>{displayText}</span>
         <div className="flex items-center gap-1 flex-shrink-0 ml-1">
           {value.length > 0 && (
             <X

@@ -6,7 +6,7 @@ export default function RiAnaliticoSubmodule() {
   return (
     <div className="flex-1 flex flex-col p-6 gap-6 overflow-auto">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Riesgos › Analítico</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Riesgos › Analítico</h2>
         <p className="text-zinc-500 text-sm mt-0.5">Dashboard analítico de cartera y comportamiento crediticio</p>
       </motion.div>
 
@@ -18,7 +18,7 @@ export default function RiAnaliticoSubmodule() {
             <BarChart3 className="w-8 h-8 text-slate-500" />
           </div>
           <div>
-            <h3 className="text-white font-bold text-base">Módulo en construcción</h3>
+            <h3 className="text-zinc-50 font-bold text-base">Módulo en construcción</h3>
             <p className="text-zinc-500 text-sm mt-2 leading-relaxed">
               Próximamente este módulo cargará un parquet con la información analítica de cartera de riesgos —
               similar al módulo de Cobranzas — con KPIs, segmentaciones y evolución temporal.

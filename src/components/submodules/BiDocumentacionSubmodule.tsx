@@ -7,7 +7,7 @@ export default function BiDocumentacionSubmodule() {
     <div className="flex-1 flex flex-col p-6 gap-6 overflow-auto">
 
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">BI › Documentación</h2>
+        <h2 className="text-lg font-bold text-zinc-50">BI › Documentación</h2>
         <p className="text-zinc-500 text-sm mt-0.5">Recursos y documentación del área de Business Intelligence</p>
       </motion.div>
 
@@ -32,7 +32,7 @@ export default function BiDocumentacionSubmodule() {
               <ExternalLink className="w-4 h-4 text-zinc-600 group-hover:text-zinc-400 transition-colors mt-0.5 shrink-0" />
             </div>
             <div>
-              <p className="text-sm font-bold text-white mb-1">Documentación BI — NotebookLM</p>
+              <p className="text-sm font-bold text-zinc-50 mb-1">Documentación BI — NotebookLM</p>
               <p className="text-xs text-zinc-500 leading-relaxed">
                 Base de conocimiento centralizada del área de BI. Consultá definiciones, métricas, metodologías y lógica de los reportes.
               </p>

@@ -1,5 +1,155 @@
 @import "tailwindcss";
 
+/* Variante `light:` para arreglos puntuales del modo claro. */
+@custom-variant light (&:where(.light, .light *));
+
+/* ── Modo claro (paleta de Anticipo) ─────────────────────────────────────
+   La clase `light` en <html> la ponen el script de index.html y src/theme.ts.
+   Se redefinen las variables de Tailwind: las clases slate-*, zinc-*, blue-* e indigo-*
+   existentes cambian solas. Marca solo en interfaz: los datos conservan su semántica.
+   El modo oscuro no se toca (todo vive dentro de html.light). */
+html.light {
+  color-scheme: light;
+
+  /* slate (fondos y bordes) — paleta de Anticipo:
+     página menta, tarjetas blancas, bordes en grises mentolados */
+  --color-slate-950: #F3F9F7; /* fondo de página (menta de marca) */
+  --color-slate-900: #FFFFFF; /* tarjetas, header (blanco) */
+  --color-slate-800: #E4EFEA; /* bordes, hover, inputs */
+  --color-slate-700: #CFE0D8;
+  --color-slate-600: #A3B8AF;
+  --color-slate-500: #64736D; /* texto tenue: 4,98:1 sobre blanco, 4,67:1 sobre menta */
+  --color-slate-400: #5E5D5D; /* gris de marca: 6,6:1 */
+  --color-slate-300: #3F4A45;
+  --color-slate-200: #1A3328;
+  --color-slate-100: #0D4029; /* verde oscuro de marca */
+  --color-slate-50:  #092C25; /* verde muy oscuro de marca */
+
+  /* zinc (textos) — texto fuerte en verde oscuro de marca, secundario en el gris de marca */
+  --color-zinc-950: #F8FBFA;
+  --color-zinc-900: #F3F9F7;
+  --color-zinc-800: #E4EFEA;
+  --color-zinc-700: #CFE0D8;
+  --color-zinc-600: #727171; /* texto tenue (VersionBadge): 4,9:1 blanco / 4,6:1 menta */
+  --color-zinc-500: #686767; /* un poco más oscuro que zinc-600 para mantener la jerarquía */
+  --color-zinc-400: #5E5D5D; /* gris de marca: 6,6:1 */
+  --color-zinc-300: #3F4A45;
+  --color-zinc-200: #1A3328;
+  --color-zinc-100: #0D4029; /* texto del body: verde oscuro de marca, 11,8:1 */
+  --color-zinc-50:  #092C25; /* reemplazo de text-white: verde muy oscuro, 15:1 */
+
+  /* Tonos de texto de acento 200/300/400: los de alerta y categoría pasan a 800/700/600
+     de la misma familia; blue e indigo pasan a verdes de marca y emerald/green a sus 900/800/700. */
+  --color-red-200: oklch(44.4% 0.177 26.899);     --color-red-300: oklch(50.5% 0.213 27.518);     --color-red-400: oklch(57.7% 0.245 27.325);
+  --color-orange-200: oklch(47% 0.157 37.304);    --color-orange-300: oklch(55.3% 0.195 38.402);  --color-orange-400: oklch(64.6% 0.222 41.116);
+  --color-amber-200: oklch(47.3% 0.137 46.201);   --color-amber-300: oklch(55.5% 0.163 48.998);   --color-amber-400: oklch(66.6% 0.179 58.318);
+  --color-yellow-200: oklch(47.6% 0.114 61.907);  --color-yellow-300: oklch(55.4% 0.135 66.442);  --color-yellow-400: oklch(68.1% 0.162 75.834);
+  --color-lime-200: oklch(45.3% 0.124 130.933);   --color-lime-300: oklch(53.2% 0.157 131.589);   --color-lime-400: oklch(64.8% 0.2 131.684);
+  --color-green-200: #14532d;  --color-green-300: #166534;  --color-green-400: #15803d;   /* "bien": green-900/800/700, 5,0:1 o más */
+  --color-emerald-200: #064e3b; --color-emerald-300: #065f46; --color-emerald-400: #047857; /* positivo: 400 = emerald-700, 5,5:1 (antes 3,8:1) */
+  --color-teal-200: oklch(43.7% 0.078 188.216);   --color-teal-300: oklch(51.1% 0.096 186.391);   --color-teal-400: oklch(60% 0.118 184.704);
+  --color-cyan-200: oklch(45% 0.085 224.283);     --color-cyan-300: oklch(52% 0.105 223.128);     --color-cyan-400: oklch(60.9% 0.126 221.723);
+  --color-sky-200: oklch(44.3% 0.11 240.79);      --color-sky-300: oklch(50% 0.134 242.749);      --color-sky-400: oklch(58.8% 0.158 241.966);
+  /* blue = acento de la app → verde de marca. Texto de acento en verdes muy oscuros (no se confunde con el positivo emerald-700). */
+  --color-blue-200: #092C25;  --color-blue-300: #0D4029;  --color-blue-400: #0D5C38;      /* 15:1 · 11,8:1 · 8,1:1 */
+  --color-blue-100: #092C25;  /* solo se usa como texto (LoginView, burbuja de ConsultasGenerales); un bg-blue-100 saldría oscuro en claro */
+  --color-indigo-200: #092C25; --color-indigo-300: #0D4029; --color-indigo-400: #0D5C38;   /* indigo = acento secundario → verde oscuro */
+  --color-violet-200: oklch(43.2% 0.232 292.759); --color-violet-300: oklch(49.1% 0.27 292.581);  --color-violet-400: oklch(54.1% 0.281 293.009);
+  --color-purple-200: oklch(43.8% 0.218 303.724); --color-purple-300: oklch(49.6% 0.265 301.924); --color-purple-400: oklch(55.8% 0.288 302.321);
+  --color-fuchsia-200: oklch(45.2% 0.211 324.591); --color-fuchsia-300: oklch(51.8% 0.253 323.949); --color-fuchsia-400: oklch(59.1% 0.293 322.896);
+  --color-pink-200: oklch(45.9% 0.187 3.815);     --color-pink-300: oklch(52.5% 0.223 3.958);     --color-pink-400: oklch(59.2% 0.249 0.584);
+  --color-rose-200: oklch(45.5% 0.188 13.697);    --color-rose-300: oklch(51.4% 0.222 16.935);    --color-rose-400: oklch(58.6% 0.253 17.585);
+
+  /* Acentos sólidos (hoy 500/600/700 no se tocaban). blue → verde de marca; indigo → verde oscuro.
+     Los usos que son datos o categorías conservan su azul o índigo con light:… en el componente. */
+  --color-blue-500: #109557;  /* verde de marca para foco, bordes, anillos, puntos y scrollbar: 3,85:1 blanco / 3,3:1 inputs (WCAG 2.2 foco ≥ 3:1) */
+  --color-blue-600: #0B7444;  /* botones bg-blue-600 text-white: 5,8:1 */
+  --color-blue-700: #0A6A3E;
+  --color-blue-800: #0D4029;  /* tiles de módulo bg-blue-800 (texto blanco: 11,8:1) */
+  --color-indigo-500: #0D5C38; /* hover:bg-indigo-500 con texto blanco: 8,1:1 */
+  --color-indigo-600: #0D4029; /* botones y toggles seleccionados: 11,8:1 */
+  --color-indigo-700: #092C25;
+  --color-indigo-800: #0F4D33; /* tiles de módulo bg-indigo-800: 9,9:1 */
+
+  /* Fondos de acento oscuros (badges y paneles tintados: bg-*-900/40, bg-*-950/30, toast):
+     900 → 200 y 950 → 100 de la misma familia. */
+  --color-red-900: oklch(88.5% 0.062 18.334);     --color-red-950: oklch(93.6% 0.032 17.717);
+  --color-orange-900: oklch(90.1% 0.076 70.697);  --color-orange-950: oklch(95.4% 0.038 75.164);
+  --color-amber-900: oklch(92.4% 0.12 95.746);    --color-amber-950: oklch(96.2% 0.059 95.617);
+  --color-yellow-900: oklch(94.5% 0.129 101.54);  --color-yellow-950: oklch(97.3% 0.071 103.193);
+  --color-lime-900: oklch(93.8% 0.127 124.321);   --color-lime-950: oklch(96.7% 0.067 122.328);
+  --color-green-900: oklch(92.5% 0.084 155.995);  --color-green-950: oklch(96.2% 0.044 156.743);
+  --color-emerald-900: oklch(90.5% 0.093 164.15); --color-emerald-950: oklch(95% 0.052 163.051);
+  --color-teal-900: oklch(91% 0.096 180.426);     --color-teal-950: oklch(95.3% 0.051 180.801);
+  --color-cyan-900: oklch(91.7% 0.08 205.041);    --color-cyan-950: oklch(95.6% 0.045 203.388);
+  --color-sky-900: oklch(90.1% 0.058 230.902);    --color-sky-950: oklch(95.1% 0.026 236.824);
+  --color-blue-900: #C9EEDC;   --color-blue-950: #E8F7F0;    /* tintes del verde brillante */
+  --color-indigo-900: #D5EBE1; --color-indigo-950: #EAF5F0;  /* tintes del verde oscuro */
+  --color-violet-900: oklch(89.4% 0.057 293.283); --color-violet-950: oklch(94.3% 0.029 294.588);
+  --color-purple-900: oklch(90.2% 0.063 306.703); --color-purple-950: oklch(94.6% 0.033 307.174);
+  --color-fuchsia-900: oklch(90.3% 0.076 319.62); --color-fuchsia-950: oklch(95.2% 0.037 318.852);
+  --color-pink-900: oklch(89.9% 0.061 343.231);   --color-pink-950: oklch(94.8% 0.028 342.258);
+  --color-rose-900: oklch(89.2% 0.058 10.001);    --color-rose-950: oklch(94.1% 0.03 12.58);
+}
+
+/* Inputs de fecha que fuerzan [color-scheme:dark] inline: en claro, el ícono
+   del calendario quedaría claro sobre claro. */
+html.light .\[color-scheme\:dark\] {
+  color-scheme: light;
+}
+
+/* blue-500 (verde de marca, 3,85:1) no alcanza con texto blanco encima ni como texto
+   chico (pide 4,5:1). Para esos dos usos, en claro se usa un verde más oscuro.
+   Van fuera de @layer: les ganan a las utilidades de Tailwind. */
+html.light .hover\:bg-blue-500:hover:not(:disabled) { background-color: #0C7F4A; } /* 5,1:1 con blanco */
+html.light .text-blue-500:not(.light\:text-\[\#3b82f6\]) { color: #0D5C38; }       /* 8,1:1; excluye la categoría CSV (diff 2a) */
+html.light .text-blue-500\/60 { color: color-mix(in oklab, #0D5C38 60%, transparent); }
+html.light .text-blue-500\/80:not(.group:hover *) { color: color-mix(in oklab, #0D5C38 80%, transparent); }
+
+/* ── FlujoFinanciero ─────────────────────────────────────────────────────
+   Ese submódulo usa estilos inline (style={{…}}) que leen estas variables
+   desde su objeto C. Oscuro = los mismos hex de siempre. */
+:root {
+  --ff-bg: #060d1c;
+  --ff-card: #0c1528;
+  --ff-card2: #111e35;
+  --ff-border: #1a2845;
+  --ff-border2: #243558;
+  --ff-txt: #e2e8f5;
+  --ff-txt2: #7a90b0;
+  --ff-txt3: #3d5070;
+  --ff-green: #34d399;        /* emerald-400 */
+  --ff-red: #fb7185;          /* rose-400 */
+  --ff-amber: #fcd34d;        /* amber-300 */
+  --ff-blue: #60a5fa;         /* blue-400 */
+  --ff-violet: #a78bfa;       /* violet-400 (ícono del bot) */
+  --ff-header-from: #07102a;
+  --ff-header-to: #0c1a3a;
+  --ff-accent: #60a5fa;                   /* botón "Actualizar": hoy usa C.blueL (= --ff-blue) */
+  --ff-accent-bg: rgba(59,130,246,.15);   /* hoy inline en FlujoFinanciero L467 */
+  --ff-accent-border: rgba(59,130,246,.3);
+}
+html.light {
+  --ff-bg: #F3F9F7;           /* menta de marca: fondo de página, como el resto */
+  --ff-card: #FFFFFF;         /* tarjetas blancas */
+  --ff-card2: #F3F9F7;        /* superficies internas (encabezado de tabla, burbuja del bot) */
+  --ff-border: #E4EFEA;       /* = slate-800 en claro */
+  --ff-border2: #CFE0D8;      /* = slate-700 en claro */
+  --ff-txt: #0D4029;          /* verde oscuro de marca */
+  --ff-txt2: #5E5D5D;         /* gris de marca */
+  --ff-txt3: #727171;         /* tenue: 4,9:1 */
+  --ff-green: #047857;        /* positivo: emerald-700, 5,5:1 (dato, no marca) */
+  --ff-red: #e11d48;          /* rose-600 */
+  --ff-amber: #b45309;        /* amber-700 (300 → 700, igual que arriba) */
+  --ff-blue: #2563eb;         /* "Proy:" es un dato: queda azul (decisión 3) */
+  --ff-violet: #7c3aed;       /* violet-600 */
+  --ff-header-from: #FFFFFF;
+  --ff-header-to: #F3F9F7;    /* menta de marca */
+  --ff-accent: #0D5C38;                     /* botón "Actualizar": verde de marca, 8,1:1 */
+  --ff-accent-bg: rgba(16,149,87,.12);      /* tinte de #109557 */
+  --ff-accent-border: rgba(16,149,87,.4);
+}
+
 @layer base {
   body {
     @apply bg-slate-950 text-zinc-100 antialiased;

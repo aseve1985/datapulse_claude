@@ -119,7 +119,7 @@ export default function RiBcraTasasSubmodule() {
       {/* Header */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex items-center justify-between">
         <div>
-          <h2 className="text-base font-bold text-white">RI-BCRA Tasas</h2>
+          <h2 className="text-base font-bold text-zinc-50">RI-BCRA Tasas</h2>
           <p className="text-xs text-zinc-500 mt-0.5">{records.length} producto{records.length !== 1 ? 's' : ''} · Régimen Informativo BCRA</p>
         </div>
         <div className="flex items-center gap-2">

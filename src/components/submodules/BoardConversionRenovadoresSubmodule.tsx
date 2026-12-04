@@ -70,7 +70,7 @@ export default function BoardConversionRenovadoresSubmodule() {
   return (
     <div className="flex-1 flex flex-col p-6 gap-5 overflow-auto">
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Directorio › Conversión de renovadores</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Directorio › Conversión de renovadores</h2>
         <p className="text-zinc-500 text-sm mt-0.5">
           Qué proporción de los clientes que pagan su crédito <span className="text-zinc-300">n</span> toman el crédito <span className="text-zinc-300">n+1</span> tras la oferta de renovación.
         </p>
@@ -82,7 +82,7 @@ export default function BoardConversionRenovadoresSubmodule() {
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">País</span>
           <select value={pais} onChange={e => setPais(e.target.value as Pais)}
-            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500">
             <option value="COL">Colombia</option>
             <option value="ARG">Argentina</option>
           </select>
@@ -103,7 +103,7 @@ export default function BoardConversionRenovadoresSubmodule() {
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Rango</span>
           <select value={meses} onChange={e => setMeses(Number(e.target.value))}
-            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500">
             {MESES_OPCIONES.map(m => <option key={m} value={m}>Últimos {m} meses</option>)}
           </select>
         </div>
@@ -137,7 +137,7 @@ export default function BoardConversionRenovadoresSubmodule() {
             className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-b border-slate-800">
               <div>
-                <h3 className="text-sm font-bold text-white">Conversión / ofertas a {ventana} días, por paso y mes de vencimiento</h3>
+                <h3 className="text-sm font-bold text-zinc-50">Conversión / ofertas a {ventana} días, por paso y mes de vencimiento</h3>
                 <p className="text-[11px] text-zinc-500 mt-0.5">Pasá el mouse sobre una celda para ver convertidos, ofertas y madurez.</p>
               </div>
               <Leyenda ventana={ventana} />
@@ -171,7 +171,7 @@ export default function BoardConversionRenovadoresSubmodule() {
                     );
                   })}
                   <tr className="bg-slate-800/60">
-                    <td className="sticky left-0 z-10 bg-slate-800 px-3 py-2 text-xs font-bold text-white whitespace-nowrap">Total</td>
+                    <td className="sticky left-0 z-10 bg-slate-800 px-3 py-2 text-xs font-bold text-zinc-50 whitespace-nowrap">Total</td>
                     {listaMeses.map(mes => (
                       <CeldaMatriz key={mes} celda={totales.get(mes)} total={totales.get(mes)}
                         ventana={ventana} titulo={`Total · ${fmtMes(mes)}`} destacado />
@@ -186,7 +186,7 @@ export default function BoardConversionRenovadoresSubmodule() {
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
             className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
             <div className="p-4 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white">Detalle mensual · ventana {ventana} días (todos los pasos)</h3>
+              <h3 className="text-sm font-bold text-zinc-50">Detalle mensual · ventana {ventana} días (todos los pasos)</h3>
             </div>
             <DualScroll maxHeight="60vh">
               <table className="w-full text-sm min-w-[820px]">
@@ -201,7 +201,7 @@ export default function BoardConversionRenovadoresSubmodule() {
                   {detalle.map(d => (
                     <tr key={d.mes} className={`border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors ${d.maduro ? '' : 'text-zinc-500'}`}>
                       <td className="px-3 py-2.5 text-xs whitespace-nowrap">
-                        <span className={d.maduro ? 'text-white' : ''}>{fmtMes(d.mes)}</span>
+                        <span className={d.maduro ? 'text-zinc-50' : ''}>{fmtMes(d.mes)}</span>
                         {!d.maduro && (
                           <span title={`Menos del ${fmtPct(UMBRAL_MADUREZ)} de las ofertas cumplieron la ventana de ${ventana} días. El valor todavía puede subir y queda fuera de las comparaciones.`}
                             className="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700/60 text-zinc-400 cursor-help">inmaduro</span>
@@ -210,7 +210,7 @@ export default function BoardConversionRenovadoresSubmodule() {
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtNum(d.paid)}</td>
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtNum(d.ofertas)}</td>
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtNum(d.convertidos)}</td>
-                      <td className={`px-3 py-2.5 text-xs text-right font-bold whitespace-nowrap ${d.maduro ? 'text-blue-400' : ''}`}>{fmtPct(d.convOfertas)}</td>
+                      <td className={`px-3 py-2.5 text-xs text-right font-bold whitespace-nowrap ${d.maduro ? 'text-blue-400 light:text-[#2563eb]' : ''}`}>{fmtPct(d.convOfertas)}</td>
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtPct(d.convPaid)}</td>
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtPct(d.conOferta)}</td>
                       <td className="px-3 py-2.5 text-xs text-right whitespace-nowrap">{fmtPct(d.madurez)}</td>
@@ -262,7 +262,7 @@ function CeldaMatriz({ celda, total, ventana, titulo, destacado }: {
   return (
     <td title={tooltip}
       style={{ backgroundColor: `rgba(${r}, ${g}, ${b}, 0.28)` }}
-      className={`px-2 py-2 text-center text-xs text-white whitespace-nowrap cursor-help ${destacado ? 'font-bold' : ''}`}>
+      className={`px-2 py-2 text-center text-xs text-zinc-50 whitespace-nowrap cursor-help ${destacado ? 'font-bold' : ''}`}>
       {fmtPct(pct)}
     </td>
   );

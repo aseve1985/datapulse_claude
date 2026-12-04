@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo, useContext } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 import {
   SNAP as STATIC_SNAP, COMPARISON as STATIC_COMPARISON, DYNAMIC as STATIC_DYNAMIC, CURVES as STATIC_CURVES,
   goodNuevo, goodRenov, POOL_AA_THRESHOLD,
@@ -233,11 +234,12 @@ function pctBg(v: number) {
 
 // ── Shared card components ────────────────────────────────────────────────────
 function KpiCard({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: string }) {
+  const k = useChartTheme();
   return (
     <div className="flex-1 min-w-36 bg-slate-900 border border-slate-700 rounded-xl p-4"
-      style={accent ? { borderLeft: `3px solid ${accent}` } : {}}>
+      style={accent ? { borderLeft: `3px solid ${k.c(accent)}` } : {}}>
       <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{label}</p>
-      <p className="text-xl font-bold text-white mt-1">{value}</p>
+      <p className="text-xl font-bold text-zinc-50 mt-1">{value}</p>
       {sub && <p className="text-xs text-zinc-500 mt-0.5">{sub}</p>}
     </div>
   );
@@ -261,7 +263,7 @@ function SegBtn({ active, onClick, children }: { active: boolean; onClick: () =>
 function TabBtn({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button onClick={onClick}
-      className={`px-3 py-2 text-[11px] font-bold rounded-lg whitespace-nowrap transition-all ${active ? 'bg-slate-700 text-white border border-slate-500' : 'text-zinc-500 hover:text-zinc-300 hover:bg-slate-800/60'}`}>
+      className={`px-3 py-2 text-[11px] font-bold rounded-lg whitespace-nowrap transition-all ${active ? 'bg-slate-700 text-zinc-50 border border-slate-500' : 'text-zinc-500 hover:text-zinc-300 hover:bg-slate-800/60'}`}>
       {children}
     </button>
   );
@@ -274,6 +276,7 @@ function CanvasChart({ id, height = 200 }: { id: string; height?: number }) {
 
 // ── Tab 1: OVERVIEW ───────────────────────────────────────────────────────────
 function OverviewTab() {
+  const k = useChartTheme();
   const ctx = useContext(CarteraCtx);
   const [ovSeg, setOvSeg] = useState<'TOTAL'|'NUEVO'|'RENOVADOR'>('TOTAL');
   const [ovMora, setOvMora] = useState('m30');
@@ -343,7 +346,7 @@ function OverviewTab() {
     const tickFont = { size:9 };
 
     const sC = document.getElementById('ov-saldo') as HTMLCanvasElement|null;
-    if (sC) chartsRef.current['saldo'] = new Chart(sC, {
+    if (sC) chartsRef.current['saldo'] = k.chart(sC, {
       type:'line', data:{ labels, datasets:[{
         label:'Saldo $M', data:saldoD, borderColor:'#64b4f0',
         backgroundColor:'rgba(100,180,240,0.08)', fill:true, borderWidth:2, pointRadius:1,
@@ -355,7 +358,7 @@ function OverviewTab() {
     });
 
     const mC = document.getElementById('ov-mora') as HTMLCanvasElement|null;
-    if (mC) chartsRef.current['mora'] = new Chart(mC, {
+    if (mC) chartsRef.current['mora'] = k.chart(mC, {
       type:'line', data:{ labels, datasets:[
         { label:'Current (al día)', data:cuD, borderColor:'#64c896', backgroundColor:'rgba(100,200,150,0.07)', fill:true, borderWidth:2, pointRadius:1, tension:0.3 },
         { label:MORA_LABELS[ovMora]||ovMora, data:moraD, borderColor:'#f06464', backgroundColor:'rgba(240,100,100,0.07)', fill:true, borderWidth:2.5, pointRadius:2, tension:0.3 },
@@ -367,7 +370,7 @@ function OverviewTab() {
     });
 
     const bC = document.getElementById('ov-buckets') as HTMLCanvasElement|null;
-    if (bC) chartsRef.current['buckets'] = new Chart(bC, {
+    if (bC) chartsRef.current['buckets'] = k.chart(bC, {
       type:'bar', data:{ labels, datasets:[
         { label:'Current',   data:cuD, backgroundColor:'rgba(100,200,150,0.7)', stack:'s' },
         { label:'B 1-30d',  data:bD,  backgroundColor:'rgba(100,180,240,0.7)', stack:'s' },
@@ -383,7 +386,7 @@ function OverviewTab() {
     });
 
     const aC = document.getElementById('ov-allmora') as HTMLCanvasElement|null;
-    if (aC) chartsRef.current['allmora'] = new Chart(aC, {
+    if (aC) chartsRef.current['allmora'] = k.chart(aC, {
       type:'line', data:{ labels, datasets:[
         { label:'Mora ≥30d',  data:aggData.map(d=>d.m30),  borderColor:'#f0b864', borderWidth:2,   pointRadius:1, fill:false, tension:0.3 },
         { label:'Mora ≥60d',  data:aggData.map(d=>d.m60),  borderColor:'#f08040', borderWidth:1.5, pointRadius:1, fill:false, tension:0.3, borderDash:[4,3] as any },
@@ -400,7 +403,7 @@ function OverviewTab() {
     // Comp bar
     const cdata = ctx.comparison.filter(c => parseInt(c.v) <= 202512 && c.v >= ovVintageFrom && c.v <= ovVintageTo);
     const cbC = document.getElementById('ov-compbar') as HTMLCanvasElement|null;
-    if (cbC && cdata.length) chartsRef.current['compbar'] = new Chart(cbC, {
+    if (cbC && cdata.length) chartsRef.current['compbar'] = k.chart(cbC, {
       type:'bar', data:{ labels:cdata.map(c=>c.v), datasets:[
         { label:'Nuevo - pico F +120d',     data:cdata.map(c=>c.nPeak),
           backgroundColor:cdata.map(c=>c.nPeak<=25?'rgba(200,240,100,0.55)':c.nPeak<=35?'rgba(240,184,100,0.55)':'rgba(240,100,100,0.55)'),
@@ -416,7 +419,7 @@ function OverviewTab() {
     });
 
     return () => destroyAll();
-  }, [aggData, ovMora]);
+  }, [aggData, ovMora, k]);
 
   if (!last) return <p className="text-zinc-500 text-sm">Sin datos para el rango seleccionado.</p>;
 
@@ -498,12 +501,12 @@ function OverviewTab() {
 
       {/* Insight note */}
       <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-xs text-zinc-400 leading-relaxed">
-        La mora ({MORA_LABELS[ovMora]}) del <strong className="text-white">{SEG_LABELS[ovSeg]}</strong>{' '}
+        La mora ({MORA_LABELS[ovMora]}) del <strong className="text-zinc-50">{SEG_LABELS[ovSeg]}</strong>{' '}
         {nVintages < ctx.allVintages.length ? `(${nVintages} cosechas: ${fmtCorte(ovVintageFrom)}→${fmtCorte(ovVintageTo)}) ` : ' '}
-        es <strong className="text-white">{moraVal.toFixed(1)}%</strong> al {fmtCorte(last.c)}.{' '}
-        Current: <strong className="text-white">{last.cu.toFixed(1)}%</strong>.{' '}
-        Hard loss F: <strong className="text-white">{last.f.toFixed(1)}%</strong>.{' '}
-        Brecha: <strong className="text-white">{(moraVal - last.f).toFixed(1)}pp</strong> en mora temprana recuperable.
+        es <strong className="text-zinc-50">{moraVal.toFixed(1)}%</strong> al {fmtCorte(last.c)}.{' '}
+        Current: <strong className="text-zinc-50">{last.cu.toFixed(1)}%</strong>.{' '}
+        Hard loss F: <strong className="text-zinc-50">{last.f.toFixed(1)}%</strong>.{' '}
+        Brecha: <strong className="text-zinc-50">{(moraVal - last.f).toFixed(1)}pp</strong> en mora temprana recuperable.
       </div>
     </div>
   );
@@ -511,6 +514,7 @@ function OverviewTab() {
 
 // ── Tab 2: NEGOCIO NUEVO ──────────────────────────────────────────────────────
 function NuevoTab() {
+  const k = useChartTheme();
   const ctx = useContext(CarteraCtx);
   const [filter, setFilter] = useState<'all'|'good'|'bad'>('all');
   const [bucket, setBucket] = useState('f');
@@ -523,7 +527,7 @@ function NuevoTab() {
     setDatasets(ds);
     const el = document.getElementById('nuevo-chart') as HTMLCanvasElement|null;
     if (!el) return;
-    chartRef.current = new Chart(el, {
+    chartRef.current = k.chart(el, {
       type:'line', data:{ labels, datasets: ds },
       options:{ responsive:true, maintainAspectRatio:false,
         plugins:{ legend:{display:false} },
@@ -534,7 +538,7 @@ function NuevoTab() {
       },
     });
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  }, [filter, bucket]);
+  }, [filter, bucket, k]);
 
   const nuevoRows = ctx.comparison.filter(c => parseInt(c.v) >= 202307 && parseInt(c.v) <= 202604);
 
@@ -561,7 +565,7 @@ function NuevoTab() {
         <div className="flex flex-wrap gap-2 mt-3">
           {datasets.map((d,i) => (
             <span key={i} className="flex items-center gap-1.5 text-[10px] text-zinc-400">
-              <span className="inline-block w-5 rounded-sm" style={{height:d.borderWidth||2,backgroundColor:d.borderColor as string}} />
+              <span className="inline-block w-5 rounded-sm" style={{height:d.borderWidth||2,backgroundColor:k.c(d.borderColor as string)}} />
               {d.label}
             </span>
           ))}
@@ -608,6 +612,7 @@ function NuevoTab() {
 
 // ── Tab 3: NEGOCIO RENOVADOR ──────────────────────────────────────────────────
 function RenovadorTab() {
+  const k = useChartTheme();
   const ctx = useContext(CarteraCtx);
   const [filter, setFilter] = useState<'all'|'good'|'bad'>('all');
   const [bucket, setBucket] = useState('f');
@@ -620,7 +625,7 @@ function RenovadorTab() {
     setDatasets(ds);
     const el = document.getElementById('renov-chart') as HTMLCanvasElement|null;
     if (!el) return;
-    chartRef.current = new Chart(el, {
+    chartRef.current = k.chart(el, {
       type:'line', data:{ labels, datasets: ds },
       options:{ responsive:true, maintainAspectRatio:false,
         plugins:{ legend:{display:false} },
@@ -631,7 +636,7 @@ function RenovadorTab() {
       },
     });
     return () => { chartRef.current?.destroy(); chartRef.current = null; };
-  }, [filter, bucket]);
+  }, [filter, bucket, k]);
 
   const renovRows = ctx.comparison.filter(c => parseInt(c.v) >= 202307 && parseInt(c.v) <= 202604);
 
@@ -657,7 +662,7 @@ function RenovadorTab() {
         <div className="flex flex-wrap gap-2 mt-3">
           {datasets.map((d,i) => (
             <span key={i} className="flex items-center gap-1.5 text-[10px] text-zinc-400">
-              <span className="inline-block w-5 rounded-sm" style={{height:d.borderWidth||2,backgroundColor:d.borderColor as string}} />
+              <span className="inline-block w-5 rounded-sm" style={{height:d.borderWidth||2,backgroundColor:k.c(d.borderColor as string)}} />
               {d.label}
             </span>
           ))}
@@ -704,6 +709,7 @@ function RenovadorTab() {
 
 // ── Tab 4: COMPARATIVO ────────────────────────────────────────────────────────
 function ComparativoTab() {
+  const k = useChartTheme();
   const ctx = useContext(CarteraCtx);
   const vintages = ctx.comparison.filter((c:any)=>parseInt(c.v)>=202408&&parseInt(c.v)<=202512).map((c:any)=>c.v);
   const [compVintage, setCompVintage] = useState(()=>vintages[0]||'202408');
@@ -725,7 +731,7 @@ function ComparativoTab() {
 
     const gridColor = 'rgba(255,255,255,0.04)';
     const lEl = document.getElementById('comp-line') as HTMLCanvasElement|null;
-    if (lEl) lineRef.current = new Chart(lEl, {
+    if (lEl) lineRef.current = k.chart(lEl, {
       type:'line', data:{ labels, datasets:[
         { label:'Negocio Nuevo',   data:nData, borderColor:'#f0b864', backgroundColor:'rgba(240,184,100,0.08)', fill:true, borderWidth:2, pointRadius:3, spanGaps:false },
         { label:'Renovador',       data:rData, borderColor:'#64c896', backgroundColor:'rgba(100,200,150,0.08)', fill:true, borderWidth:2, pointRadius:3, spanGaps:false },
@@ -741,7 +747,7 @@ function ComparativoTab() {
       return (n!==undefined&&r!==undefined) ? +(n-r).toFixed(2) : null;
     });
     const sEl = document.getElementById('comp-spread') as HTMLCanvasElement|null;
-    if (sEl) spreadRef.current = new Chart(sEl, {
+    if (sEl) spreadRef.current = k.chart(sEl, {
       type:'bar', data:{ labels, datasets:[{
         label:'Spread N-R',
         data:spreadData,
@@ -755,7 +761,7 @@ function ComparativoTab() {
     });
 
     return () => { lineRef.current?.destroy(); spreadRef.current?.destroy(); };
-  }, [compVintage, compBucket]);
+  }, [compVintage, compBucket, k]);
 
   const compRows = ctx.comparison.filter((c:any)=>parseInt(c.v)>=202307&&parseInt(c.v)<=202604);
 
@@ -826,6 +832,7 @@ function ComparativoTab() {
 
 // ── Tab 5: POOL AA ────────────────────────────────────────────────────────────
 function PoolTab() {
+  const k = useChartTheme();
   const poolChartRef = useRef<Chart|null>(null);
   const mixChartRef  = useRef<Chart|null>(null);
 
@@ -835,7 +842,7 @@ function PoolTab() {
 
     const gridColor = 'rgba(255,255,255,0.04)';
     const pEl = document.getElementById('pool-bar') as HTMLCanvasElement|null;
-    if (pEl) poolChartRef.current = new Chart(pEl, {
+    if (pEl) poolChartRef.current = k.chart(pEl, {
       type:'bar', data:{ labels:POOL_DATA.map(d=>d.v), datasets:[
         { label:'Nuevo',     data:POOL_DATA.map(d=>d.nPeak),
           backgroundColor:POOL_DATA.map(d=>d.inclN?'rgba(200,240,100,0.6)':d.nPeak<=25?'rgba(240,184,100,0.3)':'rgba(240,100,100,0.25)'),
@@ -851,7 +858,7 @@ function PoolTab() {
     });
 
     const mEl = document.getElementById('pool-mix') as HTMLCanvasElement|null;
-    if (mEl) mixChartRef.current = new Chart(mEl, {
+    if (mEl) mixChartRef.current = k.chart(mEl, {
       type:'doughnut', data:{
         labels:['RENOVADOR — 202408-202504','NUEVO — 202505,202508-202512'],
         datasets:[{ data:[82,18], backgroundColor:['rgba(100,200,150,0.7)','rgba(200,240,100,0.7)'], borderColor:['#64c896','#c8f064'], borderWidth:1.5 }],
@@ -862,7 +869,7 @@ function PoolTab() {
     });
 
     return () => { poolChartRef.current?.destroy(); mixChartRef.current?.destroy(); };
-  }, []);
+  }, [k]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -922,6 +929,7 @@ function PoolTab() {
 
 // ── Tab 6: ANÁLISIS FIX ───────────────────────────────────────────────────────
 function FixTab() {
+  const k = useChartTheme();
   const ctx = useContext(CarteraCtx);
   const [fixSeg, setFixSeg] = useState<'NUEVO'|'RENOVADOR'>('NUEVO');
   const [fixVintage, setFixVintage] = useState('202408');
@@ -949,7 +957,7 @@ function FixTab() {
     const dynLabels = ctx.dynamic.map((d:any)=>fmtCorte(d.c));
 
     const dEl = document.getElementById('fix-dynamic') as HTMLCanvasElement|null;
-    if (dEl) dynRef.current = new Chart(dEl, {
+    if (dEl) dynRef.current = k.chart(dEl, {
       type:'bar', data:{ labels:dynLabels, datasets:[
         { label:'Current',    data:ctx.dynamic.map((d:any)=>d.cu), backgroundColor:'rgba(100,200,150,0.6)', stack:'s' },
         { label:'B 1-30d',   data:ctx.dynamic.map((d:any)=>d.b),  backgroundColor:'rgba(100,180,240,0.7)', stack:'s' },
@@ -965,7 +973,7 @@ function FixTab() {
     });
 
     const pEl = document.getElementById('fix-precanc') as HTMLCanvasElement|null;
-    if (pEl) precRef.current = new Chart(pEl, {
+    if (pEl) precRef.current = k.chart(pEl, {
       type:'bar', data:{ labels:fixVintages, datasets:[
         { label:'Nuevo',     data:precData.nuevo, backgroundColor:'rgba(200,240,100,0.4)', borderColor:'#c8f064', borderWidth:1 },
         { label:'Renovador', data:precData.renov, backgroundColor:'rgba(100,200,150,0.4)', borderColor:'#64c896', borderWidth:1 },
@@ -978,7 +986,7 @@ function FixTab() {
 
     const wVintages = ctx.comparison.filter((c:any)=>parseInt(c.v)>=202408&&parseInt(c.v)<=202512);
     const wEl = document.getElementById('fix-writeoff') as HTMLCanvasElement|null;
-    if (wEl) writeRef.current = new Chart(wEl, {
+    if (wEl) writeRef.current = k.chart(wEl, {
       type:'bar', data:{ labels:wVintages.map((c:any)=>c.v), datasets:[
         { label:'Nuevo — F pico (proxy incobrable)',     data:wVintages.map((c:any)=>c.nPeak), backgroundColor:'rgba(240,184,100,0.5)', borderColor:'#f0b864', borderWidth:1 },
         { label:'Renovador — F pico (proxy incobrable)', data:wVintages.map((c:any)=>c.rPeak), backgroundColor:'rgba(100,200,150,0.5)', borderColor:'#64c896', borderWidth:1 },
@@ -990,7 +998,7 @@ function FixTab() {
     });
 
     return () => { dynRef.current?.destroy(); precRef.current?.destroy(); writeRef.current?.destroy(); };
-  }, [ctx.comparison, ctx.dynamic, fixVintages, precData]);
+  }, [ctx.comparison, ctx.dynamic, fixVintages, precData, k]);
 
   // Static per-vintage table
   const staticRows = useMemo(() => {
@@ -1119,6 +1127,7 @@ function FixTab() {
 
 // ── Tab 7: BENCHMARK MERCADO ──────────────────────────────────────────────────
 function BenchmarkTab() {
+  const k = useChartTheme();
   const mainRef    = useRef<Chart|null>(null);
   const cycleRef   = useRef<Chart|null>(null);
   const vintRef    = useRef<Chart|null>(null);
@@ -1136,7 +1145,7 @@ function BenchmarkTab() {
     const gridColor = 'rgba(255,255,255,0.04)';
 
     const mEl = document.getElementById('bm-main') as HTMLCanvasElement|null;
-    if (mEl) mainRef.current = new Chart(mEl, {
+    if (mEl) mainRef.current = k.chart(mEl, {
       type:'line', data:{ labels, datasets:[
         { label:'PNFC Personales (mercado)',   data:MARKET.map(d=>d.per), borderColor:'#f06464', backgroundColor:'rgba(240,100,100,0.05)', borderWidth:2, pointRadius:1, fill:false, tension:0.3 },
         { label:'PNFC Total (mercado)',        data:MARKET.map(d=>d.tot), borderColor:'#f0b864', borderWidth:1.5, pointRadius:1, fill:false, tension:0.3, borderDash:[4,3] as any },
@@ -1151,7 +1160,7 @@ function BenchmarkTab() {
     });
 
     const cEl = document.getElementById('bm-cycle') as HTMLCanvasElement|null;
-    if (cEl) cycleRef.current = new Chart(cEl, {
+    if (cEl) cycleRef.current = k.chart(cEl, {
       type:'line', data:{ labels:CYCLE_PHASES.map(d=>d.l), datasets:[
         { label:'PNFC Personales', data:CYCLE_PHASES.map(d=>d.v), borderColor:'#f06464', backgroundColor:'rgba(240,100,100,0.08)', fill:true, borderWidth:2.5, pointRadius:5, pointBackgroundColor:'#f06464', tension:0.4 },
         { label:'Umbral AA (25%)', data:CYCLE_PHASES.map(()=>25), borderColor:'rgba(200,240,100,0.4)', borderWidth:1.5, borderDash:[6,4] as any, pointRadius:0, fill:false },
@@ -1163,7 +1172,7 @@ function BenchmarkTab() {
     });
 
     const vEl = document.getElementById('bm-vintage') as HTMLCanvasElement|null;
-    if (vEl) vintRef.current = new Chart(vEl, {
+    if (vEl) vintRef.current = k.chart(vEl, {
       type:'bar', data:{ labels:VINT_BENCH.map(d=>d.v), datasets:[
         { label:'Nuevo — mora pico F',         data:VINT_BENCH.map(d=>d.nPeak), backgroundColor:'rgba(200,240,100,0.4)', borderColor:'#c8f064', borderWidth:1 },
         { label:'Renovador — mora pico F',     data:VINT_BENCH.map(d=>d.rPeak), backgroundColor:'rgba(100,200,150,0.4)', borderColor:'#64c896', borderWidth:1 },
@@ -1176,7 +1185,7 @@ function BenchmarkTab() {
     });
 
     return () => { mainRef.current?.destroy(); cycleRef.current?.destroy(); vintRef.current?.destroy(); };
-  }, []);
+  }, [k]);
 
   const tblPeriods = MARKET.filter(d=>d.p>='202307');
 
@@ -1186,7 +1195,7 @@ function BenchmarkTab() {
       <div className="flex flex-wrap gap-3 text-[10px] text-zinc-400">
         {[['#f06464','PNFC Personales'],['#f0b864','PNFC Total'],['#b464f0','PNFC Tarjetas'],['#888','Anticipo consolidada'],['#c8f064','Pool RENOVADOR'],['#64c896','Pool NUEVO']].map(([c,l])=>(
           <span key={l} className="flex items-center gap-1.5">
-            <span className="inline-block w-4 h-0.5 rounded" style={{backgroundColor:c}} />
+            <span className="inline-block w-4 h-0.5 rounded" style={{backgroundColor:k.c(c)}} />
             {l}
           </span>
         ))}
@@ -1250,6 +1259,7 @@ function BenchmarkTab() {
 
 // ── Tab 8: RENTABILIDAD FIX ───────────────────────────────────────────────────
 function RentabilidadTab() {
+  const k = useChartTheme();
   const rentRef   = useRef<Chart|null>(null);
   const breakRef  = useRef<Chart|null>(null);
 
@@ -1278,7 +1288,7 @@ function RentabilidadTab() {
 
     const gridColor = 'rgba(255,255,255,0.04)';
     const rEl = document.getElementById('rent-chart') as HTMLCanvasElement|null;
-    if (rEl) rentRef.current = new Chart(rEl, {
+    if (rEl) rentRef.current = k.chart(rEl, {
       type:'bar', data:{ labels:buckets, datasets:[
         { label:'Interes fijo (50%)', data:dias.map(()=>50), backgroundColor:'rgba(100,180,240,0.5)', borderColor:'#64b4f0', borderWidth:1, stack:'s' },
         { label:'Punitorio adicional', data:dias.map(d=>d*2), backgroundColor:bColors, borderColor:bBorders, borderWidth:1, stack:'s' },
@@ -1290,7 +1300,7 @@ function RentabilidadTab() {
     });
 
     const bEl = document.getElementById('rent-breakeven') as HTMLCanvasElement|null;
-    if (bEl) breakRef.current = new Chart(bEl, {
+    if (bEl) breakRef.current = k.chart(bEl, {
       type:'line', data:{ labels:recRates.map(r=>r+'%'), datasets:[
         { label:'Ganancia neta por $100', data:netResults, borderColor:'#64c896', backgroundColor:'rgba(100,200,150,0.1)', borderWidth:2.5, pointRadius:4, pointBackgroundColor:netResults.map(v=>v>=0?'#64c896':'#f06464'), fill:true, tension:0.3 },
         { label:'Break-even (0)', data:recRates.map(()=>0), borderColor:'rgba(240,100,100,0.5)', borderWidth:1.5, borderDash:[6,3] as any, pointRadius:0 },
@@ -1305,7 +1315,7 @@ function RentabilidadTab() {
     });
 
     return () => { rentRef.current?.destroy(); breakRef.current?.destroy(); };
-  }, []);
+  }, [k]);
 
   const rentRows = [
     ['A - Current (0d)','17.3%','0','$50.0','$0.0','$8.65','✓'],
@@ -1494,7 +1504,7 @@ export default function CarteraFideicomisoSubmodule() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h2 className="text-lg font-bold text-white">Cartera ARG – Fideicomiso</h2>
+            <h2 className="text-lg font-bold text-zinc-50">Cartera ARG – Fideicomiso</h2>
             <p className="text-zinc-500 text-sm mt-0.5">Corte {fmtCorte(liveLastV)}</p>
           </div>
           <button

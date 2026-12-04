@@ -110,7 +110,7 @@ export default function ConsultasGeneralesModule({ userEmail }: { userEmail?: st
               <Bot className="w-8 h-8 text-blue-400" />
             </div>
             <div className="space-y-2">
-              <h2 className="text-xl font-bold text-white">¿Qué querés saber del negocio?</h2>
+              <h2 className="text-xl font-bold text-zinc-50">¿Qué querés saber del negocio?</h2>
               <p className="text-zinc-500 text-sm max-w-md leading-relaxed">
                 Preguntame sobre mora, cosechas, originación, tasas, collections o cualquier métrica del warehouse.
               </p>
@@ -231,11 +231,11 @@ export default function ConsultasGeneralesModule({ userEmail }: { userEmail?: st
             <button
               onClick={() => send(input)}
               disabled={!input.trim() || loading}
-              className="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 flex items-center justify-center flex-shrink-0 transition-colors"
+              className="group w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 flex items-center justify-center flex-shrink-0 transition-colors"
             >
               {loading
-                ? <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
-                : <Send className="w-3.5 h-3.5 text-white disabled:text-zinc-600" />
+                ? <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-50" />
+                : <Send className="w-3.5 h-3.5 text-white group-disabled:text-zinc-50" />
               }
             </button>
           </div>

@@ -293,7 +293,7 @@ const DISPLAY_COLS: { key: keyof UifRecord; label: string; render?: (v: unknown,
 ];
 
 const PAGADOR_INDIRECTO_COLS: { key: keyof PagadorIndirectoRecord; label: string; render?: (v: unknown) => React.ReactNode }[] = [
-  { key: 'cuil_pagador', label: 'CUIL Pagador', render: v => <span className="font-mono text-xs text-blue-400">{String(v ?? '—')}</span> },
+  { key: 'cuil_pagador', label: 'CUIL Pagador', render: v => <span className="font-mono text-xs text-blue-400 light:text-[#2563eb]">{String(v ?? '—')}</span> },
   { key: 'cuil_deudor', label: 'CUIL Deudor', render: v => <span className="font-mono text-xs">{String(v ?? '—')}</span> },
   { key: 'loan_id', label: 'Loan ID', render: v => <span className="font-bold text-blue-400">{String(v ?? '—')}</span> },
   { key: 'es_credito_propio', label: 'Créd. Propio', render: v => <BoolBadge value={v} /> },
@@ -803,7 +803,7 @@ export default function UifSubmodule({ userEmail }: { userEmail?: string }) {
             <ShieldAlert className="w-8 h-8 text-zinc-400" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-white">UIF</h2>
+            <h2 className="text-2xl font-bold text-zinc-50">UIF</h2>
             <p className="text-zinc-400 text-sm leading-relaxed">
               Unidad de Información Financiera.<br />Auditoría y prevención del lavado de activos.
             </p>
@@ -816,7 +816,7 @@ export default function UifSubmodule({ userEmail }: { userEmail?: string }) {
           <button
             onClick={handleLoad}
             disabled={loading}
-            className="mx-auto flex items-center justify-center gap-2 px-8 py-3 bg-zinc-700 hover:bg-zinc-600 text-white font-bold rounded-xl transition-colors disabled:opacity-50"
+            className="mx-auto flex items-center justify-center gap-2 px-8 py-3 bg-zinc-700 hover:bg-zinc-600 text-zinc-50 font-bold rounded-xl transition-colors disabled:opacity-50"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Database className="w-5 h-5" />}
             {loading ? 'Cargando registros…' : 'Cargar Registros'}
@@ -907,23 +907,23 @@ export default function UifSubmodule({ userEmail }: { userEmail?: string }) {
             value={filters.loan_id}
             onChange={e => setFilters(f => ({ ...f, loan_id: e.target.value }))}
             placeholder="Loan ID…"
-            className="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-500 placeholder-zinc-600"
+            className="bg-slate-800 border border-slate-700 text-xs text-zinc-50 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-500 placeholder-zinc-600"
           />
           <input
             type="text"
             value={filters.cuil}
             onChange={e => setFilters(f => ({ ...f, cuil: e.target.value }))}
             placeholder="CUIL…"
-            className="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-500 placeholder-zinc-600"
+            className="bg-slate-800 border border-slate-700 text-xs text-zinc-50 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-500 placeholder-zinc-600"
           />
           <input type="date" value={filters.fecha_from}
             title="Fecha Warning — desde"
             onChange={e => setFilters(f => ({ ...f, fecha_from: e.target.value }))}
-            className="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-2 py-1.5 focus:outline-none focus:border-zinc-500 [color-scheme:dark]" />
+            className="bg-slate-800 border border-slate-700 text-xs text-zinc-50 rounded-lg px-2 py-1.5 focus:outline-none focus:border-zinc-500 [color-scheme:dark]" />
           <input type="date" value={filters.fecha_to}
             title="Fecha Warning — hasta"
             onChange={e => setFilters(f => ({ ...f, fecha_to: e.target.value }))}
-            className="bg-slate-800 border border-slate-700 text-xs text-white rounded-lg px-2 py-1.5 focus:outline-none focus:border-zinc-500 [color-scheme:dark]" />
+            className="bg-slate-800 border border-slate-700 text-xs text-zinc-50 rounded-lg px-2 py-1.5 focus:outline-none focus:border-zinc-500 [color-scheme:dark]" />
           <MultiSelect
             label="Warning"
             options={WARNING_OPTIONS}
