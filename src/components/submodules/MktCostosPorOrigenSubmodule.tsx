@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Loader2, AlertCircle, TrendingUp, TrendingDown, Minus, Download, ChevronDown, Bot, User, Send, HelpCircle, X } from 'lucide-react';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 Chart.register(...registerables);
 import * as XLSX from 'xlsx';
 import MultiSelect from '../ui/MultiSelect';
@@ -49,6 +50,7 @@ type PaisFiltro = 'ARG' | 'COL' | 'AMBOS';
 interface Props { userEmail?: string; }
 
 export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
+  const k = useChartTheme();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [allRows, setAllRows] = useState<CostoOrigenRow[]>([]);
@@ -295,7 +297,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
       };
     });
 
-    cpvChartInst.current = new Chart(cpvChartRef.current, {
+    cpvChartInst.current = k.chart(cpvChartRef.current, {
       type: 'line',
       data: { labels: mesesOrdenados.map(fmtMes), datasets: datasets as any },
       options: {
@@ -318,7 +320,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
     });
 
     return () => { cpvChartInst.current?.destroy(); };
-  }, [mesesOrdenados, origenesEnSeleccion, rowsFiltrados, monedaEfectiva, pais]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mesesOrdenados, origenesEnSeleccion, rowsFiltrados, monedaEfectiva, pais, k]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Gráfico 2: Composición del costo (operativo vs. marketing) por origen ────
 
@@ -331,7 +333,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
     composicionChartInst.current?.destroy();
     if (!composicionChartRef.current || subtotalesPorOrigen.length === 0) return;
 
-    composicionChartInst.current = new Chart(composicionChartRef.current, {
+    composicionChartInst.current = k.chart(composicionChartRef.current, {
       type: 'bar',
       data: {
         labels: subtotalesPorOrigen.map(r => (pais === 'AMBOS' ? `${r.origen} (${r.pais})` : r.origen)),
@@ -359,7 +361,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
     });
 
     return () => { composicionChartInst.current?.destroy(); };
-  }, [subtotalesPorOrigen, monedaEfectiva, pais]);
+  }, [subtotalesPorOrigen, monedaEfectiva, pais, k]);
 
   // ── Gráfico 3: Funnel de conversión por origen ───────────────────────────────
 
@@ -385,7 +387,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
       };
     });
 
-    funnelChartInst.current = new Chart(funnelChartRef.current, {
+    funnelChartInst.current = k.chart(funnelChartRef.current, {
       type: 'bar',
       data: { labels: ['Lead → Motor', 'Motor → Oferta', 'Oferta → Venta'], datasets },
       options: {
@@ -403,7 +405,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
     });
 
     return () => { funnelChartInst.current?.destroy(); };
-  }, [origenesEnSeleccion, rowsFiltrados]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [origenesEnSeleccion, rowsFiltrados, k]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading) {
     return (
@@ -423,7 +425,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
         className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white">Marketing › Costos por origen</h2>
+          <h2 className="text-lg font-bold text-zinc-50">Marketing › Costos por origen</h2>
           <p className="text-zinc-500 text-sm mt-0.5">Costo de adquisición del negocio nuevo, abierto por proveedor de originación.</p>
         </div>
         <button onClick={() => setShowGlosario(true)}
@@ -440,7 +442,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">País</span>
           <select value={pais} onChange={e => setPais(e.target.value as PaisFiltro)}
-            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+            className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500">
             <option value="ARG">Argentina</option>
             <option value="COL">Colombia</option>
             <option value="AMBOS">Ambos (USD)</option>
@@ -500,7 +502,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Ordenar por</span>
                 <select value={sortBy} onChange={e => setSortBy(e.target.value as SortBy)}
-                  className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
+                  className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-zinc-50 focus:outline-none focus:border-indigo-500">
                   {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               </div>
@@ -526,11 +528,11 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
                   {tableRowsOrdenadas.map(r => (
                     <tr key={r.key} className={`border-b border-slate-800/50 ${r.esTotal ? 'bg-slate-800/60 font-bold' : 'hover:bg-slate-800/30'} transition-colors`}>
                       <td className="px-3 py-2.5 text-xs whitespace-nowrap">
-                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'ARG' ? 'bg-blue-900/40 text-blue-400' : r.pais === 'COL' ? 'bg-amber-900/40 text-amber-400' : 'bg-slate-700/60 text-zinc-400'}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'ARG' ? 'bg-blue-900/40 text-blue-400 light:bg-[#bfdbfe]/40 light:text-[#2563eb]' : r.pais === 'COL' ? 'bg-amber-900/40 text-amber-400' : 'bg-slate-700/60 text-zinc-400'}`}>
                           {r.pais}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-white text-xs whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-zinc-50 text-xs whitespace-nowrap">
                         {r.origen}
                         {r.esEstimado && <Badge titulo="Estimado" tooltip="Los costos de este mes todavía no están cargados. Se usa el último mes disponible, prorrateado por días si es el mes en curso." color="amber" />}
                         {r.esCohorteAbierta && <Badge titulo="Cohorte abierta" tooltip="Hay leads de esta cohorte con menos de 30 días. CPM, CPO y CPV pueden bajar a medida que conviertan." color="blue" />}
@@ -543,14 +545,14 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{formatMonto(r.capitalVendido, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{formatMonto(r.costoOperativo, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{formatMonto(r.costoMarketing, monedaEfectiva, r.pais)}</td>
-                      <td className="px-3 py-2.5 text-white text-xs font-bold text-right whitespace-nowrap">{formatMonto(r.costoTotal, monedaEfectiva, r.pais)}</td>
+                      <td className="px-3 py-2.5 text-zinc-50 text-xs font-bold text-right whitespace-nowrap">{formatMonto(r.costoTotal, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{r.cpl === null ? '—' : formatMonto(r.cpl, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{r.cpm === null ? '—' : formatMonto(r.cpm, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{r.cpo === null ? '—' : formatMonto(r.cpo, monedaEfectiva, r.pais)}</td>
-                      <td className="px-3 py-2.5 text-blue-400 text-xs font-bold text-right whitespace-nowrap">{r.cpv === null ? '—' : formatMonto(r.cpv, monedaEfectiva, r.pais)}</td>
+                      <td className="px-3 py-2.5 text-blue-400 light:text-[#2563eb] text-xs font-bold text-right whitespace-nowrap">{r.cpv === null ? '—' : formatMonto(r.cpv, monedaEfectiva, r.pais)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{formatPct(r.pctCostoOperativo)}</td>
                       <td className="px-3 py-2.5 text-zinc-300 text-xs text-right whitespace-nowrap">{formatPct(r.pctCostoMarketing)}</td>
-                      <td className="px-3 py-2.5 text-white text-xs font-bold text-right whitespace-nowrap">{formatPct(r.pctCostoTotal)}</td>
+                      <td className="px-3 py-2.5 text-zinc-50 text-xs font-bold text-right whitespace-nowrap">{formatPct(r.pctCostoTotal)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -564,7 +566,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-4 h-4 text-zinc-500" />
-                <span className="text-sm font-bold text-white">Evolución del CPV por origen</span>
+                <span className="text-sm font-bold text-zinc-50">Evolución del CPV por origen</span>
               </div>
               <div style={{ height: Math.max(220, origenesEnSeleccion.length * 24 + 140) }}>
                 <canvas ref={cpvChartRef} />
@@ -574,7 +576,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-4 h-4 text-zinc-500" />
-                <span className="text-sm font-bold text-white">Composición del costo por origen</span>
+                <span className="text-sm font-bold text-zinc-50">Composición del costo por origen</span>
               </div>
               <div style={{ height: 260 }}>
                 <canvas ref={composicionChartRef} />
@@ -584,7 +586,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-4 h-4 text-zinc-500" />
-                <span className="text-sm font-bold text-white">Funnel por origen</span>
+                <span className="text-sm font-bold text-zinc-50">Funnel por origen</span>
               </div>
               <div style={{ height: 260 }}>
                 <canvas ref={funnelChartRef} />
@@ -597,7 +599,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
             className="bg-slate-900 border border-slate-800 rounded-xl flex flex-col overflow-hidden" style={{ height: 440 }}>
             <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-800 shrink-0">
               <Bot className="w-4 h-4 text-violet-400" />
-              <span className="text-sm font-bold text-white">Chat con los datos</span>
+              <span className="text-sm font-bold text-zinc-50">Chat con los datos</span>
             </div>
             <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
               {chatMessages.length === 0 ? (
@@ -630,7 +632,7 @@ export default function MktCostosPorOrigenSubmodule({ userEmail }: Props) {
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSendMessage()}
                 placeholder="Preguntá sobre los costos por origen..."
                 disabled={rowsFiltrados.length === 0 || chatLoading}
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-zinc-50 placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
               <button onClick={handleSendMessage}
                 disabled={!chatInput.trim() || chatLoading || rowsFiltrados.length === 0}
                 className="p-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white rounded-xl transition-colors">
@@ -703,7 +705,7 @@ function MesJerarquicoFilter({ arbol, seleccionados, onChange }: {
       <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Meses</span>
       <button type="button" onClick={() => setOpen(o => !o)}
         className={`flex items-center justify-between gap-2 bg-slate-800 border rounded-lg px-2 py-1.5 text-xs min-w-[150px] focus:outline-none transition-colors ${open ? 'border-indigo-500' : 'border-slate-700 hover:border-slate-600'}`}>
-        <span className="truncate text-white">{resumen}</span>
+        <span className="truncate text-zinc-50">{resumen}</span>
         <ChevronDown className={`w-3 h-3 text-zinc-500 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -726,7 +728,7 @@ function MesJerarquicoFilter({ arbol, seleccionados, onChange }: {
                     ref={el => { if (el) el.indeterminate = anioIndeterminate; }}
                     onChange={() => toggleAnio(a)} className="accent-indigo-500 w-3.5 h-3.5" />
                   <span onClick={() => toggleExpand(a.anio)}
-                    className="flex-1 flex items-center justify-between text-xs text-white cursor-pointer select-none">
+                    className="flex-1 flex items-center justify-between text-xs text-zinc-50 cursor-pointer select-none">
                     {a.anio}
                     <ChevronDown className={`w-3 h-3 text-zinc-500 transition-transform ${expandido ? '' : '-rotate-90'}`} />
                   </span>
@@ -772,7 +774,7 @@ function GlosarioModal({ onClose }: { onClose: () => void }) {
       <div onClick={e => e.stopPropagation()}
         className="bg-slate-900 border border-slate-700 rounded-xl max-w-lg w-full max-h-[80vh] overflow-hidden flex flex-col shadow-2xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <span className="text-sm font-bold text-white">Glosario — Costos por origen</span>
+          <span className="text-sm font-bold text-zinc-50">Glosario — Costos por origen</span>
           <button onClick={onClose} className="text-zinc-500 hover:text-zinc-300 transition-colors">
             <X className="w-4 h-4" />
           </button>
@@ -813,7 +815,7 @@ function KpiCard({ titulo, valor, anterior, moneda, pais, esEstimado, esCohorteA
       <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{titulo}</span>
       </div>
-      <p className="text-2xl font-bold text-white">{valor === null ? '—' : formatMonto(valor, moneda, pais)}</p>
+      <p className="text-2xl font-bold text-zinc-50">{valor === null ? '—' : formatMonto(valor, moneda, pais)}</p>
       <div className="flex items-center gap-1.5">
         <Icono className={`w-3 h-3 ${colorVariacion}`} />
         <span className={`text-xs font-bold ${colorVariacion}`}>{variacion === null ? 'sin período anterior' : `${variacion > 0 ? '+' : ''}${variacion.toFixed(1)}%`}</span>

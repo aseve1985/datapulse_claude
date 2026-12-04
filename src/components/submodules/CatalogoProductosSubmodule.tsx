@@ -19,7 +19,7 @@ const SECCIONES: { id: Seccion; label: string }[] = [
 function Card({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-      {title && <h3 className="text-sm font-bold text-white">{title}</h3>}
+      {title && <h3 className="text-sm font-bold text-zinc-50">{title}</h3>}
       {children}
     </div>
   );
@@ -186,7 +186,7 @@ export default function CatalogoProductosSubmodule() {
       {/* Header + selector de país */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
+          <h2 className="text-base font-bold text-zinc-50 flex items-center gap-2">
             <Package className="w-4 h-4 text-blue-400" />
             Catálogo de Productos
           </h2>

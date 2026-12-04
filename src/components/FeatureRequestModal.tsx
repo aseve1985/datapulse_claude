@@ -68,12 +68,12 @@ export function FeatureRequestModal({ isOpen, onClose, userEmail }: FeatureReque
                 <Lightbulb size={18} className="text-blue-400" />
               </div>
               <div>
-                <h2 className="text-white font-bold text-sm tracking-wide">Sugerir Funcionalidad</h2>
+                <h2 className="text-zinc-50 font-bold text-sm tracking-wide">Sugerir Funcionalidad</h2>
                 <p className="text-zinc-500 text-xs mt-0.5">Tu feedback nos ayuda a mejorar DataPulse</p>
               </div>
               <button
                 onClick={handleClose}
-                className="ml-auto text-zinc-500 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-slate-800"
+                className="ml-auto text-zinc-500 hover:text-zinc-50 transition-colors p-1.5 rounded-lg hover:bg-slate-800"
               >
                 <X size={16} />
               </button>
@@ -87,7 +87,7 @@ export function FeatureRequestModal({ isOpen, onClose, userEmail }: FeatureReque
                     <CheckCircle size={28} className="text-green-400" />
                   </div>
                   <div className="text-center">
-                    <p className="text-white font-bold text-sm">¡Solicitud enviada!</p>
+                    <p className="text-zinc-50 font-bold text-sm">¡Solicitud enviada!</p>
                     <p className="text-zinc-400 text-xs mt-1">Tu sugerencia fue registrada. ¡Gracias por el feedback!</p>
                   </div>
                   <button
@@ -119,7 +119,7 @@ export function FeatureRequestModal({ isOpen, onClose, userEmail }: FeatureReque
                       onChange={e => setModulo(e.target.value)}
                       placeholder="Ej: Ventas, Cobranzas, Calculadora..."
                       required
-                      className="bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-zinc-600 transition-colors"
+                      className="bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-lg px-4 py-2.5 text-zinc-50 text-sm placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
 
@@ -135,7 +135,7 @@ export function FeatureRequestModal({ isOpen, onClose, userEmail }: FeatureReque
                       placeholder="Describí la funcionalidad o mejora que te gustaría ver..."
                       required
                       rows={4}
-                      className="bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-lg px-4 py-2.5 text-white text-sm placeholder:text-zinc-600 transition-colors resize-none"
+                      className="bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none rounded-lg px-4 py-2.5 text-zinc-50 text-sm placeholder:text-zinc-600 transition-colors resize-none"
                     />
                   </div>
 

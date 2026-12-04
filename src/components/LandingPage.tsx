@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { QRCodeSVG } from 'qrcode.react';
 import { PowerBIButton, ContactGrid } from './ContactSection';
 import VersionBadge from './VersionBadge';
+import ThemeToggle from './ThemeToggle';
 import {
   TrendingUp,
   Wallet,
@@ -358,6 +359,12 @@ const modules = [
   }
 ];
 
+// Color del ícono en las tarjetas de módulos. Las tarjetas slate/zinc y las *-900
+// se aclaran en modo claro (index.css), así que su ícono usa text-zinc-50
+// (blanco en oscuro, oscuro en claro). Las de acento (*-600/700/800) siguen con text-white.
+const tileIconText = (color?: string) =>
+  !color || /^bg-(slate|zinc)-|-9\d\d$/.test(color) ? 'text-zinc-50' : 'text-white';
+
 const WELCOME_PHRASES = [
   (name: string) => `${name}, ¿en qué te ayudo hoy?`,
   (name: string) => `Bienvenido, ${name}. ¿Qué querés analizar hoy?`,
@@ -454,6 +461,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 lg:py-24 relative">
+      <ThemeToggle floating />
       {/* Background glow effects */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/5 blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-600/5 blur-[100px] -z-10 pointer-events-none" />
@@ -468,7 +476,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
           >
             <div className="flex flex-col lg:flex-row items-center lg:items-end gap-6 mb-8">
               <div className="text-center lg:text-left">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-white mb-2">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-zinc-50 mb-2">
                   DataPulse <span className="text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">Libgot</span>
                 </h1>
                 <div className="flex items-center gap-4 mt-2">
@@ -672,11 +680,11 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             )}
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-colors" />
 
-            <div className={`w-14 h-14 ${module.color} rounded-2xl flex items-center justify-center text-white mb-6 ${checkAccess(module.id) ? 'group-hover:scale-110 group-hover:rotate-3' : ''} transition-all shadow-lg shadow-black/20`}>
+            <div className={`w-14 h-14 ${module.color} rounded-2xl flex items-center justify-center ${tileIconText(module.color)} mb-6 ${checkAccess(module.id) ? 'group-hover:scale-110 group-hover:rotate-3' : ''} transition-all shadow-lg shadow-black/20`}>
               <module.icon size={28} />
             </div>
 
-            <h3 className={`text-xl font-bold mb-3 transition-colors ${checkAccess(module.id) ? 'text-white group-hover:text-blue-400' : 'text-zinc-500'}`}>{module.title}</h3>
+            <h3 className={`text-xl font-bold mb-3 transition-colors ${checkAccess(module.id) ? 'text-zinc-50 group-hover:text-blue-400' : 'text-zinc-500'}`}>{module.title}</h3>
             <p className="text-zinc-500 text-sm leading-relaxed mb-8 group-hover:text-zinc-400 transition-colors">
               {module.description}
             </p>
@@ -706,7 +714,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
           <div className="p-2 bg-emerald-600/10 rounded-xl border border-emerald-500/20">
             <Wrench className="w-4 h-4 text-emerald-400" />
           </div>
-          <h2 className="text-lg font-bold text-white">Herramientas Útiles</h2>
+          <h2 className="text-lg font-bold text-zinc-50">Herramientas Útiles</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <a
@@ -719,7 +727,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="w-14 h-14 bg-emerald-700 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-lg shadow-black/20">
               <Calculator size={28} />
             </div>
-            <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-3">Calculadora de Breakeven</h3>
+            <h3 className="text-xl font-bold text-zinc-50 group-hover:text-emerald-400 transition-colors mb-3">Calculadora de Breakeven</h3>
             <p className="text-zinc-500 text-sm leading-relaxed mb-8 group-hover:text-zinc-400 transition-colors">
               Calculá el punto de equilibrio financiero de tu cartera o producto.
             </p>
@@ -739,7 +747,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="w-14 h-14 bg-blue-700 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-lg shadow-black/20">
               <TrendingUp size={28} />
             </div>
-            <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-3">Forecaster de Ventas</h3>
+            <h3 className="text-xl font-bold text-zinc-50 group-hover:text-emerald-400 transition-colors mb-3">Forecaster de Ventas</h3>
             <p className="text-zinc-500 text-sm leading-relaxed mb-8 group-hover:text-zinc-400 transition-colors">
               Proyección de ventas para Argentina con estacionalidad y tendencias.
             </p>
@@ -759,7 +767,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="w-14 h-14 bg-violet-700 rounded-2xl flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all shadow-lg shadow-black/20">
               <Brain size={28} />
             </div>
-            <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-3">Knowledge Capital</h3>
+            <h3 className="text-xl font-bold text-zinc-50 group-hover:text-emerald-400 transition-colors mb-3">Knowledge Capital</h3>
             <p className="text-zinc-500 text-sm leading-relaxed mb-8 group-hover:text-zinc-400 transition-colors">
               Base de conocimiento institucional de Libgot. Consultá políticas, procesos y documentación interna con IA.
             </p>
@@ -782,7 +790,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="p-2 bg-blue-600/10 rounded-xl border border-blue-500/20">
               <FolderOpen className="w-4 h-4 text-blue-400" />
             </div>
-            <h2 className="text-lg font-bold text-white">Mis Reportes</h2>
+            <h2 className="text-lg font-bold text-zinc-50">Mis Reportes</h2>
             <span className="bg-blue-600/20 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-500/30">{savedReports.length}</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -792,7 +800,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
               return (
                 <div key={report.id} className="group relative flex flex-col p-5 bg-slate-900/40 border border-slate-800/50 hover:border-blue-500/30 rounded-2xl transition-all">
                   <div className="flex items-start justify-between mb-3">
-                    <div className={`w-8 h-8 ${mod?.color || 'bg-slate-700'} rounded-xl flex items-center justify-center text-white shrink-0`}>
+                    <div className={`w-8 h-8 ${mod?.color || 'bg-slate-700'} rounded-xl flex items-center justify-center ${tileIconText(mod?.color)} shrink-0`}>
                       {mod ? <mod.icon size={16} /> : <FileUp size={16} />}
                     </div>
                     <button
@@ -847,7 +855,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider mb-6">
               <Activity size={12} /> Procesamiento Externo
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">Ingesta de Datos Manual</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-zinc-50 mb-4">Ingesta de Datos Manual</h2>
             <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">
               Carga archivos CSV, Excel, PDF o vincula un Google Sheet para un análisis instantáneo potenciado por inteligencia artificial.
             </p>
@@ -870,7 +878,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
                 className={`group flex-1 flex items-center justify-center gap-3 px-8 py-5 font-black rounded-2xl transition-all uppercase tracking-widest text-sm ${
                   checkAccess('ingesta')
                     ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:shadow-[0_0_40px_rgba(37,99,235,0.5)]'
-                    : 'bg-blue-600/30 text-white/30 cursor-not-allowed'
+                    : 'bg-blue-600/30 text-zinc-50/30 cursor-not-allowed'
                 }`}
               >
                 <FileUp size={20} className={checkAccess('ingesta') ? 'group-hover:-translate-y-1 transition-transform' : ''} />
@@ -883,8 +891,8 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
                 title={!checkAccess('ingesta') ? 'No tenés permisos para usar esta función' : undefined}
                 className={`group flex-1 flex items-center justify-center gap-3 px-8 py-5 font-black rounded-2xl transition-all border uppercase tracking-widest text-sm ${
                   checkAccess('ingesta')
-                    ? 'bg-slate-800 hover:bg-slate-700 text-white border-slate-700 hover:border-blue-500/50'
-                    : 'bg-slate-800/40 text-white/30 border-slate-700/40 cursor-not-allowed'
+                    ? 'bg-slate-800 hover:bg-slate-700 text-zinc-50 border-slate-700 hover:border-blue-500/50'
+                    : 'bg-slate-800/40 text-zinc-50/30 border-slate-700/40 cursor-not-allowed'
                 }`}
               >
                 <ExternalLink size={20} className={checkAccess('ingesta') ? 'group-hover:rotate-12 transition-transform' : ''} />
@@ -907,7 +915,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
                       value={sheetUrl}
                       onChange={(e) => setSheetUrl(e.target.value)}
                       placeholder="Pega el link de Google Sheet aquí..."
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-zinc-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                       required
                     />
                     <button 
@@ -926,10 +934,10 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
 
             <div className="flex flex-wrap items-center justify-center gap-4 text-zinc-500 text-[10px] font-bold uppercase tracking-widest">
               <span className="flex items-center gap-2 px-3 py-1 bg-slate-800/50 rounded-lg border border-slate-700/50">
-                <PieChart size={12} className="text-blue-500" /> CSV
+                <PieChart size={12} className="text-blue-500 light:text-[#3b82f6]" /> CSV
               </span>
               <span className="flex items-center gap-2 px-3 py-1 bg-slate-800/50 rounded-lg border border-slate-700/50">
-                <BarChart3 size={12} className="text-indigo-500" /> EXCEL
+                <BarChart3 size={12} className="text-indigo-500 light:text-[#6366f1]" /> EXCEL
               </span>
               <span className="flex items-center gap-2 px-3 py-1 bg-slate-800/50 rounded-lg border border-slate-700/50">
                 <FileUp size={12} className="text-red-500" /> PDF
@@ -951,7 +959,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
 
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-3">
-            <span className="text-xl font-black tracking-tighter text-white">DataPulse <span className="text-blue-500">Libgot</span></span>
+            <span className="text-xl font-black tracking-tighter text-zinc-50">DataPulse <span className="text-blue-500">Libgot</span></span>
           </div>
           
           <div className="flex flex-wrap justify-center gap-8 text-zinc-400 text-xs font-bold uppercase tracking-widest">
@@ -998,7 +1006,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
 
               <button
                 onClick={onSheetPickerClose}
-                className="absolute top-5 right-5 p-2 text-zinc-500 hover:text-white hover:bg-slate-800 rounded-full transition-all"
+                className="absolute top-5 right-5 p-2 text-zinc-500 hover:text-zinc-50 hover:bg-slate-800 rounded-full transition-all"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1009,12 +1017,12 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
                 </div>
                 <div>
                   <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em]">Google Sheet</p>
-                  <p className="text-sm font-bold text-white truncate max-w-xs">{sheetPicker.spreadsheetTitle}</p>
+                  <p className="text-sm font-bold text-zinc-50 truncate max-w-xs">{sheetPicker.spreadsheetTitle}</p>
                 </div>
               </div>
 
               <p className="text-zinc-400 text-sm mb-6 mt-4">
-                Este archivo tiene <span className="text-white font-bold">{sheetPicker.sheets.length} hojas</span>. ¿Cuál querés analizar?
+                Este archivo tiene <span className="text-zinc-50 font-bold">{sheetPicker.sheets.length} hojas</span>. ¿Cuál querés analizar?
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
@@ -1031,7 +1039,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
                     <div className="w-8 h-8 bg-emerald-700/30 group-hover:bg-emerald-600/40 rounded-xl flex items-center justify-center shrink-0 transition-colors">
                       <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
                     </div>
-                    <span className="text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                    <span className="text-sm font-semibold text-zinc-200 group-hover:text-zinc-50 transition-colors truncate">
                       {sheet.title}
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-emerald-400 ml-auto shrink-0 transition-colors group-hover:translate-x-0.5" />
@@ -1062,7 +1070,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
               <Trash2 size={26} />
             </div>
             <div className="text-center space-y-3 mb-6">
-              <h2 className="text-xl font-bold text-white">¿Eliminar reporte?</h2>
+              <h2 className="text-xl font-bold text-zinc-50">¿Eliminar reporte?</h2>
               <p className="text-zinc-400 text-sm leading-relaxed">
                 Esta acción no se puede deshacer.
               </p>
@@ -1070,7 +1078,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirmId(null)}
-                className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl transition-all text-sm uppercase tracking-widest"
+                className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-zinc-50 font-bold rounded-xl transition-all text-sm uppercase tracking-widest"
               >
                 Cancelar
               </button>
@@ -1097,7 +1105,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             
             <button 
               onClick={() => setDeniedModule(null)}
-              className="absolute top-6 right-6 p-2 text-zinc-500 hover:text-white hover:bg-slate-800 rounded-full transition-all"
+              className="absolute top-6 right-6 p-2 text-zinc-500 hover:text-zinc-50 hover:bg-slate-800 rounded-full transition-all"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1107,9 +1115,9 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
             </div>
 
             <div className="text-center space-y-4">
-              <h2 className="text-2xl font-bold text-white">Acceso Restringido</h2>
+              <h2 className="text-2xl font-bold text-zinc-50">Acceso Restringido</h2>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Lo sentimos, no tienes permisos asignados para acceder al <span className="text-white font-bold">{deniedModule}</span>. 
+                Lo sentimos, no tienes permisos asignados para acceder al <span className="text-zinc-50 font-bold">{deniedModule}</span>. 
                 <br /><br />
                 Si crees que esto es un error, por favor contacta con el administrador del sistema para solicitar acceso.
               </p>
@@ -1117,7 +1125,7 @@ export default function LandingPage({ onSelectModule, onOpenTerms, onOpenFeature
               <div className="pt-4">
                 <button 
                   onClick={() => setDeniedModule(null)}
-                  className="w-full py-4 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs"
+                  className="w-full py-4 bg-slate-800 hover:bg-slate-700 text-zinc-50 font-bold rounded-xl transition-all uppercase tracking-widest text-xs"
                 >
                   Entendido
                 </button>

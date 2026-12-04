@@ -14,7 +14,7 @@ export default function BiObsidianSubmodule() {
         className="shrink-0 px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-950"
       >
         <div>
-          <h2 className="text-lg font-bold text-white">BI › Obsidian</h2>
+          <h2 className="text-lg font-bold text-zinc-50">BI › Obsidian</h2>
           <p className="text-zinc-500 text-sm mt-0.5">Mapa interactivo del Datawarehouse Libgot</p>
         </div>
 

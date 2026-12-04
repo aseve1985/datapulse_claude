@@ -48,7 +48,7 @@ export default function PageLoader({ message, subtitle = 'Esperá un momento, es
         <div className="absolute inset-0 w-16 h-16 rounded-full bg-blue-500/10 animate-ping" />
       </div>
       <div className="text-center space-y-2 max-w-md">
-        <p key={idx} className="text-white text-base font-semibold">{messages[idx % messages.length]}</p>
+        <p key={idx} className="text-zinc-50 text-base font-semibold">{messages[idx % messages.length]}</p>
         {subtitle && <p className="text-zinc-500 text-xs">{subtitle}</p>}
       </div>
     </div>

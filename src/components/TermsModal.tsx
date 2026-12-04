@@ -109,7 +109,7 @@ export const TermsModal = ({ isOpen, onClose }: TermsModalProps) => {
                   <FileText size={20} />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold tracking-tight">Términos y Condiciones</h3>
+                  <h3 className="text-zinc-50 font-bold tracking-tight">Términos y Condiciones</h3>
                   <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Área de Datos y Riesgos</p>
                 </div>
               </div>

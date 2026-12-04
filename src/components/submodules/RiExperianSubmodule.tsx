@@ -49,7 +49,7 @@ export default function RiExperianSubmodule() {
             <FileText className="w-8 h-8 text-zinc-400" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-white">RI-EXPERIAN</h2>
+            <h2 className="text-2xl font-bold text-zinc-50">RI-EXPERIAN</h2>
             <p className="text-zinc-400 text-sm leading-relaxed">
               Régimen Informativo Experian.<br />Generación de reportes para el Bureau de crédito.
             </p>
@@ -62,7 +62,7 @@ export default function RiExperianSubmodule() {
           <button
             onClick={handleLoad}
             disabled={loading}
-            className="mx-auto flex items-center justify-center gap-2 px-8 py-3 bg-zinc-700 hover:bg-zinc-600 text-white font-bold rounded-xl transition-colors disabled:opacity-50 shadow-lg"
+            className="mx-auto flex items-center justify-center gap-2 px-8 py-3 bg-zinc-700 hover:bg-zinc-600 text-zinc-50 font-bold rounded-xl transition-colors disabled:opacity-50 shadow-lg"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Database className="w-5 h-5" />}
             {loading ? 'Preparando reporte…' : 'Cargar Registros'}

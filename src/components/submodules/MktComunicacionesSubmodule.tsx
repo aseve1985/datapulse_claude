@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import MultiSelect from '../ui/MultiSelect';
 import { Chart, registerables } from 'chart.js';
+import { useChartTheme } from '../../chartTheme';
 import { generateInsights, chatWithData } from '../../services/gemini';
 import PageLoader from '../PageLoader';
 
@@ -74,13 +75,14 @@ const dataLabelsPlugin = {
 interface LineDataset { label: string; data: number[]; color: string }
 
 function LineChart({ labels, datasets, title }: { labels: string[]; datasets: LineDataset[]; title: string }) {
+  const k = useChartTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef  = useRef<Chart | null>(null);
 
   useEffect(() => {
     if (!canvasRef.current || labels.length === 0) return;
     chartRef.current?.destroy();
-    chartRef.current = new Chart(canvasRef.current, {
+    chartRef.current = k.chart(canvasRef.current, {
       type: 'line',
       data: {
         labels,
@@ -126,7 +128,7 @@ function LineChart({ labels, datasets, title }: { labels: string[]; datasets: Li
       plugins: [dataLabelsPlugin],
     });
     return () => { chartRef.current?.destroy(); };
-  }, [labels, datasets]);
+  }, [labels, datasets, k]);
 
   if (labels.length === 0) return (
     <div className="flex items-center justify-center h-40 text-zinc-600 text-sm">Sin datos para el período</div>
@@ -136,7 +138,7 @@ function LineChart({ labels, datasets, title }: { labels: string[]; datasets: Li
     <div>
       <div className="flex items-center gap-2 mb-4">
         <TrendingUp className="w-4 h-4 text-zinc-500" />
-        <span className="text-sm font-bold text-white">{title}</span>
+        <span className="text-sm font-bold text-zinc-50">{title}</span>
       </div>
       <div style={{ height: Math.max(220, datasets.length * 28 + 140) }}>
         <canvas ref={canvasRef} />
@@ -389,19 +391,19 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white">Marketing › Comunicaciones</h2>
+          <h2 className="text-lg font-bold text-zinc-50">Marketing › Comunicaciones</h2>
           <p className="text-zinc-500 text-sm mt-0.5">{records.length} registros — {desde} → {hasta}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2">
             <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Desde</span>
             <input type="date" value={desde} onChange={e => setDesde(e.target.value)}
-              className="bg-transparent text-sm text-white outline-none" />
+              className="bg-transparent text-sm text-zinc-50 outline-none" />
           </div>
           <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2">
             <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Hasta</span>
             <input type="date" value={hasta} onChange={e => setHasta(e.target.value)}
-              className="bg-transparent text-sm text-white outline-none" />
+              className="bg-transparent text-sm text-zinc-50 outline-none" />
           </div>
           <button onClick={loadData} disabled={loading}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors">
@@ -428,7 +430,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-900/40 text-blue-400">ARG</span>
               <span className="text-[10px] text-zinc-600 font-bold">Argentina</span>
             </div>
-            <p className="text-2xl font-bold text-white">{fmtNum(kpis.arg)}</p>
+            <p className="text-2xl font-bold text-zinc-50">{fmtNum(kpis.arg)}</p>
             <p className="text-[10px] text-zinc-500">total envíos</p>
           </div>
 
@@ -437,7 +439,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-900/40 text-amber-400">COL</span>
               <span className="text-[10px] text-zinc-600 font-bold">Colombia</span>
             </div>
-            <p className="text-2xl font-bold text-white">{fmtNum(kpis.col)}</p>
+            <p className="text-2xl font-bold text-zinc-50">{fmtNum(kpis.col)}</p>
             <p className="text-[10px] text-zinc-500">total envíos</p>
           </div>
 
@@ -446,7 +448,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Canales</span>
               <Layers className="w-3.5 h-3.5 text-zinc-600" />
             </div>
-            <p className="text-2xl font-bold text-white">{kpis.canales}</p>
+            <p className="text-2xl font-bold text-zinc-50">{kpis.canales}</p>
             <p className="text-[10px] text-zinc-600">únicos</p>
           </div>
 
@@ -455,7 +457,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
               <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Tipos mensaje</span>
               <MessageSquare className="w-3.5 h-3.5 text-zinc-600" />
             </div>
-            <p className="text-2xl font-bold text-white">{kpis.tipos}</p>
+            <p className="text-2xl font-bold text-zinc-50">{kpis.tipos}</p>
             <p className="text-[10px] text-zinc-600">únicos</p>
           </div>
         </motion.div>
@@ -500,7 +502,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-blue-400" />
-                <span className="text-sm font-bold text-white">Análisis IA</span>
+                <span className="text-sm font-bold text-zinc-50">Análisis IA</span>
               </div>
               <button onClick={fetchInsights} disabled={insightsLoading}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-zinc-300 text-xs font-bold rounded-lg border border-slate-700 transition-colors">
@@ -546,7 +548,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
           <div className="bg-slate-900 border border-slate-800 rounded-xl flex flex-col overflow-hidden" style={{ height: 440 }}>
             <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-800 shrink-0">
               <Bot className="w-4 h-4 text-violet-400" />
-              <span className="text-sm font-bold text-white">Chat con los datos</span>
+              <span className="text-sm font-bold text-zinc-50">Chat con los datos</span>
             </div>
             <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
               {chatMessages.length === 0 ? (
@@ -579,7 +581,7 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSendMessage()}
                 placeholder="Preguntá sobre las comunicaciones..."
                 disabled={records.length === 0 || chatLoading}
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-zinc-50 placeholder-zinc-600 outline-none focus:border-blue-500 transition-colors disabled:opacity-50" />
               <button onClick={handleSendMessage}
                 disabled={!chatInput.trim() || chatLoading || records.length === 0}
                 className="p-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white rounded-xl transition-colors">
@@ -627,16 +629,16 @@ export default function MktComunicacionesSubmodule({ userEmail }: Props) {
                   <tr key={i} className="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{fmtDate(r.fecha_envio)}</td>
                     <td className="px-3 py-2.5">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'Argentina' ? 'bg-blue-900/40 text-blue-400' : 'bg-amber-900/40 text-amber-400'}`}>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${r.pais === 'Argentina' ? 'bg-blue-900/40 text-blue-400 light:bg-[#bfdbfe]/40 light:text-[#2563eb]' : 'bg-amber-900/40 text-amber-400'}`}>
                         {r.pais === 'Argentina' ? 'ARG' : r.pais === 'Colombia' ? 'COL' : r.pais}
                       </span>
                     </td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{r.plataforma || '—'}</td>
-                    <td className="px-3 py-2.5 text-white text-xs whitespace-nowrap">{r.proveedor || '—'}</td>
+                    <td className="px-3 py-2.5 text-zinc-50 text-xs whitespace-nowrap">{r.proveedor || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{r.canal || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-400 text-xs whitespace-nowrap">{r.tipo_mensaje || '—'}</td>
                     <td className="px-3 py-2.5 text-zinc-500 text-xs whitespace-nowrap">{r.sender || '—'}</td>
-                    <td className="px-3 py-2.5 text-white text-xs font-medium whitespace-nowrap text-right">{fmtNum(Number(r.total_envios) || 0)}</td>
+                    <td className="px-3 py-2.5 text-zinc-50 text-xs font-medium whitespace-nowrap text-right">{fmtNum(Number(r.total_envios) || 0)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -18,6 +18,7 @@ import { fetchSalesData, fetchServicesData, fetchCollectionsData, fetchMarketing
 import { updateExchangeRates, EXCHANGE_RATES } from './constants';
 import type { SavedReport, ReportFilters } from './types';
 import PageLoader from './components/PageLoader';
+import ThemeToggle from './components/ThemeToggle';
 
 type View = 'landing' | 'dashboard';
 
@@ -476,6 +477,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-slate-950">
         <PageLoader coverHeader message="Verificando identidad..." subtitle="Google Cloud IAP SSO" />
+        <ThemeToggle floating />
       </div>
     );
   }
@@ -584,7 +586,7 @@ export default function App() {
           >
             <AlertCircle className="text-red-400 shrink-0 mt-0.5" size={18} />
             <p className="text-sm text-red-200 flex-1 leading-relaxed">{errorMessage}</p>
-            <button onClick={() => setErrorMessage(null)} className="text-red-400 hover:text-white transition-colors shrink-0">
+            <button onClick={() => setErrorMessage(null)} className="text-red-400 hover:text-zinc-50 transition-colors shrink-0">
               <X size={16} />
             </button>
           </motion.div>

@@ -19,7 +19,7 @@ export const PowerBIButton = () => {
         href="https://app.powerbi.com/home?experience=power-bi"
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-4 px-12 py-6 bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700/50 hover:border-blue-500/50 rounded-[2rem] text-white transition-all shadow-2xl group"
+        className="flex items-center gap-4 px-12 py-6 bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700/50 hover:border-blue-500/50 rounded-[2rem] text-zinc-50 transition-all shadow-2xl group"
       >
         <div className="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center text-yellow-500 group-hover:bg-yellow-500 group-hover:text-black transition-all">
           <BarChart3 size={24} />
@@ -40,7 +40,7 @@ export const ContactGrid = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 p-10 bg-slate-900/50 rounded-[2.5rem] border border-slate-800/50 backdrop-blur-sm">
       <div className="space-y-4">
-        <h4 className="text-white font-bold uppercase tracking-widest text-sm flex items-center gap-2">
+        <h4 className="text-zinc-50 font-bold uppercase tracking-widest text-sm flex items-center gap-2">
           <Users size={16} className="text-blue-500" /> Equipo de Business Intelligence
         </h4>
         <p className="text-zinc-500 text-sm leading-relaxed max-w-md">

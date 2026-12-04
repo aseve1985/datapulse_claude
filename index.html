@@ -9,6 +9,19 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png?v=5" />
     <link rel="shortcut icon" href="/favicon.png?v=5" />
     <meta name="theme-color" content="#0f172a">
+    <script>
+      // Tema (oscuro/claro) antes de pintar, para evitar el parpadeo.
+      // Misma clave que src/theme.ts y que las herramientas de /tools/.
+      (function () {
+        try {
+          if (localStorage.getItem('datapulse-theme') === 'light') {
+            document.documentElement.classList.add('light');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#F3F9F7');
+          }
+        } catch (e) { /* sin almacenamiento: queda oscuro */ }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

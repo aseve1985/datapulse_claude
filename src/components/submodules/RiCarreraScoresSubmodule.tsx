@@ -127,7 +127,7 @@ export default function RiCarreraScoresSubmodule() {
   return (
     <div className="flex-1 flex flex-col p-6 gap-6 overflow-auto">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-lg font-bold text-white">Riesgos › Carrera de Scores</h2>
+        <h2 className="text-lg font-bold text-zinc-50">Riesgos › Carrera de Scores</h2>
         <p className="text-zinc-500 text-sm mt-0.5">¿Cada score propio sigue ordenando el riesgo como prometió en su desarrollo?</p>
       </motion.div>
 
@@ -191,8 +191,8 @@ export default function RiCarreraScoresSubmodule() {
                       {row.label}{row.scoreRange && <span className="text-zinc-500"> ({row.scoreRange})</span>}
                     </td>
                     <td className="px-4 py-3 text-xs text-zinc-300 whitespace-nowrap">{row.qVendidos.toLocaleString('es-AR')}</td>
-                    <td className="px-4 py-3 text-xs text-blue-400 font-bold whitespace-nowrap">{formatMonto(row.capital)}</td>
-                    <td className="px-4 py-3 text-xs text-blue-400 font-bold whitespace-nowrap">{formatMonto(row.capitalMasInteres)}</td>
+                    <td className="px-4 py-3 text-xs text-blue-400 light:text-[#2563eb] font-bold whitespace-nowrap">{formatMonto(row.capital)}</td>
+                    <td className="px-4 py-3 text-xs text-blue-400 light:text-[#2563eb] font-bold whitespace-nowrap">{formatMonto(row.capitalMasInteres)}</td>
                     {UMBRALES.map(u => {
                       const celda = row.celdas[u];
                       const pct = formatPct(celda.moraPct);
@@ -236,7 +236,7 @@ function ComparativoTable({ titulo, columnas }: { titulo: string; columnas: Comp
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-bold text-white">{titulo}</h3>
+      <h3 className="text-sm font-bold text-zinc-50">{titulo}</h3>
       <div className="overflow-x-auto rounded-2xl border border-slate-800">
         <table className="text-left border-collapse">
           <thead className="bg-slate-800">
@@ -283,8 +283,8 @@ function ComparativoTable({ titulo, columnas }: { titulo: string; columnas: Comp
                   return (
                     <Fragment key={c.scoreKey}>
                       <td className="px-3 py-2 text-xs text-zinc-300 whitespace-nowrap border-l border-slate-800">{(row?.qVendidos ?? 0).toLocaleString('es-AR')}</td>
-                      <td className="px-3 py-2 text-xs text-blue-400 font-bold whitespace-nowrap">{formatMontoPorPais(row?.capital ?? 0, pais)}</td>
-                      <td className="px-3 py-2 text-xs text-blue-400 font-bold whitespace-nowrap">{formatMontoPorPais(row?.capitalMasInteres ?? 0, pais)}</td>
+                      <td className="px-3 py-2 text-xs text-blue-400 light:text-[#2563eb] font-bold whitespace-nowrap">{formatMontoPorPais(row?.capital ?? 0, pais)}</td>
+                      <td className="px-3 py-2 text-xs text-blue-400 light:text-[#2563eb] font-bold whitespace-nowrap">{formatMontoPorPais(row?.capitalMasInteres ?? 0, pais)}</td>
                       <td className="px-3 py-2 text-xs whitespace-nowrap">
                         {pct === null ? <span className="text-zinc-600 italic">sin madurar</span> : <span className="text-zinc-100 font-bold">{pct}</span>}
                       </td>
@@ -305,7 +305,7 @@ function Selector({ label, value, options, onChange, labelFor }: { label: string
     <div className="flex flex-col gap-2 p-3 bg-slate-800/50 rounded-xl border border-slate-700">
       <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full text-[10px] font-bold text-white bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700">
+        className="w-full text-[10px] font-bold text-zinc-50 bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700">
         <option value="">— elegir —</option>
         {options.map(opt => <option key={opt} value={opt}>{labelFor ? labelFor(opt) : opt}</option>)}
       </select>
@@ -342,7 +342,7 @@ function MultiSelectDropdown({ label, values, options, onChange, labelFor }: {
     <div ref={ref} className="relative flex flex-col gap-2 p-3 bg-slate-800/50 rounded-xl border border-slate-700">
       <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</span>
       <button type="button" onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between text-[10px] font-bold text-white bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700">
+        className="w-full flex items-center justify-between text-[10px] font-bold text-zinc-50 bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700">
         <span className="truncate">{resumen}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-zinc-500 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -353,7 +353,7 @@ function MultiSelectDropdown({ label, values, options, onChange, labelFor }: {
             Todas
           </label>
           {options.map(opt => (
-            <label key={opt} className="flex items-center gap-1.5 text-[10px] font-bold text-white cursor-pointer select-none hover:bg-slate-900 px-1 py-1 rounded">
+            <label key={opt} className="flex items-center gap-1.5 text-[10px] font-bold text-zinc-50 cursor-pointer select-none hover:bg-slate-900 px-1 py-1 rounded">
               <input type="checkbox" checked={values.includes(opt)} onChange={() => toggleUna(opt)} className="accent-blue-500" />
               {labelFor ? labelFor(opt) : opt}
             </label>
@@ -368,7 +368,7 @@ function IndicadorCard({ titulo, valor, sub, gris }: { titulo: string; valor: st
   return (
     <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-sm">
       <div className="flex items-center gap-2 mb-2 text-zinc-400"><TrendingUp className="w-4 h-4" /><span className="text-sm font-medium">{titulo}</span></div>
-      <h3 className={gris ? 'text-lg font-bold text-zinc-500' : 'text-2xl font-bold text-white'}>{valor}</h3>
+      <h3 className={gris ? 'text-lg font-bold text-zinc-500' : 'text-2xl font-bold text-zinc-50'}>{valor}</h3>
       {sub && <p className="text-[10px] text-zinc-500 mt-1 uppercase font-bold tracking-wider">{sub}</p>}
     </div>
   );

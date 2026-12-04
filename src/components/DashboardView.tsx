@@ -56,6 +56,8 @@ import CallcenterAgingOfertasSubmodule from './submodules/CallcenterAgingOfertas
 import MarketingFunnelCharts from './MarketingFunnelCharts';
 import PageLoader from './PageLoader';
 import VersionBadge from './VersionBadge';
+import ThemeToggle from './ThemeToggle';
+import { useChartTheme } from '../chartTheme';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -219,7 +221,7 @@ const StatCard = React.memo(({ title, value, icon: Icon, trend, color, onConfigC
               value={title}
               onChange={(e) => onConfigChange({ title: e.target.value })}
               placeholder={dynamicTitle}
-              className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-white placeholder:text-zinc-600"
+              className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-zinc-50 placeholder:text-zinc-600"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -227,7 +229,7 @@ const StatCard = React.memo(({ title, value, icon: Icon, trend, color, onConfigC
             <select 
               value={currentType}
               onChange={(e) => onConfigChange({ type: e.target.value })}
-              className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-white"
+              className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-zinc-50"
             >
               <option value="SUM" className="bg-slate-900">Suma Total</option>
               <option value="AVG" className="bg-slate-900">Promedio</option>
@@ -242,7 +244,7 @@ const StatCard = React.memo(({ title, value, icon: Icon, trend, color, onConfigC
               <select 
                 value={currentField}
                 onChange={(e) => onConfigChange({ field: e.target.value })}
-                className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-white"
+                className="text-xs bg-slate-950 border border-slate-700 rounded px-2 py-1 focus:outline-none text-zinc-50"
               >
                 {availableFields.map((f: string) => (
                   <option key={f} value={f} className="bg-slate-900">{f.replace(/_/g, ' ')}</option>
@@ -265,12 +267,12 @@ const StatCard = React.memo(({ title, value, icon: Icon, trend, color, onConfigC
               {Object.entries(countryBreakdown).map(([country, amount]: [string, any]) => (
                 <div key={country} className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{country}</span>
-                  <span className="text-base font-bold text-white">{amount}</span>
+                  <span className="text-base font-bold text-zinc-50">{amount}</span>
                 </div>
               ))}
             </div>
           ) : (
-            <h3 className="text-2xl font-bold text-white mt-1 truncate" title={String(value)}>{value}</h3>
+            <h3 className="text-2xl font-bold text-zinc-50 mt-1 truncate" title={String(value)}>{value}</h3>
           )}
           {!(countryBreakdown && Object.keys(countryBreakdown).length > 1) && (
             <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-wider">
@@ -308,7 +310,7 @@ const ChartContainer = React.memo(({ title, children, icon: Icon, onConfigChange
             <select 
               value={currentDimension}
               onChange={(e) => onConfigChange({ dimension: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-zinc-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             >
               {availableFields.map((f: string) => (
                 <option key={f} value={f} className="bg-slate-900">{f.replace(/_/g, ' ').toUpperCase()}</option>
@@ -321,7 +323,7 @@ const ChartContainer = React.memo(({ title, children, icon: Icon, onConfigChange
             <select 
               value={currentMetric}
               onChange={(e) => onConfigChange({ metric: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-zinc-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             >
               {availableFields.map((f: string) => (
                 <option key={f} value={f} className="bg-slate-900">{f.replace(/_/g, ' ').toUpperCase()}</option>
@@ -536,7 +538,7 @@ const MultiSelect = ({ options, selected, onChange, placeholder }: any) => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-white flex items-center justify-between hover:border-slate-600 transition-all"
+        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-zinc-50 flex items-center justify-between hover:border-slate-600 transition-all"
       >
         <span className="truncate">
           {selected.length === 0 
@@ -878,6 +880,7 @@ export default function DashboardView({
   initialReport,
   submodules = []
 }: any) {
+  const chartUi = useChartTheme().ui;
   const [activeTab, setActiveTab] = useState<'overview' | 'data'>('overview');
   const [activeSubmodule, setActiveSubmodule] = useState<any>(null);
   const [sales, setSales] = useState<any[]>(data || []);
@@ -1349,7 +1352,7 @@ export default function DashboardView({
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button onClick={onBack} className="leading-tight text-left hover:opacity-80 transition-opacity">
-            <h1 className="text-base font-bold text-white">DataPulse <span className="text-blue-400">Libgot</span></h1>
+            <h1 className="text-base font-bold text-zinc-50">DataPulse <span className="text-blue-400">Libgot</span></h1>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase tracking-widest">
               {activeSubmodule ? `${title} › ${activeSubmodule.title}` : title}
             </p>
@@ -1400,10 +1403,10 @@ export default function DashboardView({
           {moduleType === 'api' && submodules.length === 0 && moduleId !== 'consultas' && (
             <div className="flex items-center gap-2 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700">
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}
-                className="text-xs font-bold text-white focus:outline-none bg-transparent w-[100px] [color-scheme:dark]" />
+                className="text-xs font-bold text-zinc-50 focus:outline-none bg-transparent w-[100px] [color-scheme:dark]" />
               <span className="text-zinc-600 text-xs">→</span>
               <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}
-                className="text-xs font-bold text-white focus:outline-none bg-transparent w-[100px] [color-scheme:dark]" />
+                className="text-xs font-bold text-zinc-50 focus:outline-none bg-transparent w-[100px] [color-scheme:dark]" />
             </div>
           )}
 
@@ -1469,6 +1472,7 @@ export default function DashboardView({
             </div>
           )}
 
+          <ThemeToggle />
         </div>
       </header>
 
@@ -1529,7 +1533,7 @@ export default function DashboardView({
                   <BookmarkPlus className="w-5 h-5 text-blue-400" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white">Guardar Reporte</h3>
+                  <h3 className="font-bold text-zinc-50">Guardar Reporte</h3>
                   <p className="text-xs text-zinc-500">Se guardarán los filtros actuales</p>
                 </div>
               </div>
@@ -1602,7 +1606,7 @@ export default function DashboardView({
                       <FileUp className="text-red-500" size={24} />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-bold text-white">Análisis de Documento</h2>
+                      <h2 className="text-2xl font-bold text-zinc-50">Análisis de Documento</h2>
                       <p className="text-zinc-500 text-sm">Contenido extraído del PDF para análisis con IA</p>
                     </div>
                   </div>
@@ -1643,7 +1647,7 @@ export default function DashboardView({
                 <div className="w-16 h-16 bg-zinc-800/60 rounded-3xl flex items-center justify-center mx-auto shadow-inner border border-zinc-700/50">
                   <Database className="w-8 h-8 text-zinc-400" />
                 </div>
-                <h2 className="text-2xl font-bold tracking-tight text-white">{title}</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-zinc-50">{title}</h2>
                 <p className="text-zinc-400 text-sm">Seleccioná el sub-módulo al que querés acceder.</p>
               </div>
 
@@ -1674,11 +1678,11 @@ export default function DashboardView({
                           ? 'bg-blue-900/60 border-blue-600/50 group-hover:bg-blue-800/60'
                           : 'bg-zinc-800 border-zinc-700 group-hover:bg-zinc-700'
                       }`}>
-                        <ChevronRight className={`w-5 h-5 transition-colors ${isDisabled ? 'text-zinc-700' : isLive ? 'text-blue-400 group-hover:text-blue-300' : 'text-zinc-400 group-hover:text-white'}`} />
+                        <ChevronRight className={`w-5 h-5 transition-colors ${isDisabled ? 'text-zinc-700' : isLive ? 'text-blue-400 group-hover:text-blue-300' : 'text-zinc-400 group-hover:text-zinc-50'}`} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <p className={`font-bold text-sm ${isDisabled ? 'text-zinc-600' : 'text-white'}`}>{sub.title}</p>
+                          <p className={`font-bold text-sm ${isDisabled ? 'text-zinc-600' : 'text-zinc-50'}`}>{sub.title}</p>
                           {isDisabled && <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-slate-800 text-zinc-600 rounded-md border border-slate-700">Próximamente</span>}
                           {!isDisabled && isLive && <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-400 rounded-md border border-blue-500/30">Activo</span>}
                         </div>
@@ -1745,7 +1749,7 @@ export default function DashboardView({
                   <Database className="w-8 h-8 text-zinc-400" />
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-bold text-white">{activeSubmodule.title}</h2>
+                  <h2 className="text-2xl font-bold text-zinc-50">{activeSubmodule.title}</h2>
                   <p className="text-zinc-400 text-sm leading-relaxed">{activeSubmodule.description}</p>
                 </div>
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-800/60 border border-zinc-700 rounded-xl text-zinc-500 text-xs font-bold uppercase tracking-widest">
@@ -1768,7 +1772,7 @@ export default function DashboardView({
             </div>
             
             <div className="space-y-3">
-              <h2 className="text-3xl font-bold tracking-tight text-white">Bienvenido al {title}</h2>
+              <h2 className="text-3xl font-bold tracking-tight text-zinc-50">Bienvenido al {title}</h2>
               <p className="text-zinc-400 text-sm leading-relaxed">
                 Para comenzar el análisis, por favor selecciona el rango de fechas que deseas consultar y presiona el botón de carga.
               </p>
@@ -1804,7 +1808,7 @@ export default function DashboardView({
                       type="date" 
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full bg-transparent text-sm font-bold text-white focus:outline-none [color-scheme:dark]"
+                      className="w-full bg-transparent text-sm font-bold text-zinc-50 focus:outline-none [color-scheme:dark]"
                     />
                   </div>
                 </div>
@@ -1815,7 +1819,7 @@ export default function DashboardView({
                       type="date" 
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="w-full bg-transparent text-sm font-bold text-white focus:outline-none [color-scheme:dark]"
+                      className="w-full bg-transparent text-sm font-bold text-zinc-50 focus:outline-none [color-scheme:dark]"
                     />
                   </div>
                 </div>
@@ -1898,11 +1902,11 @@ export default function DashboardView({
                         newSlots[idx] = { field: e.target.value, values: [] };
                         setFilterSlots(newSlots);
                       }}
-                      className="w-full text-[10px] font-bold text-white bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700"
+                      className="w-full text-[10px] font-bold text-zinc-50 bg-slate-950 hover:bg-slate-900 px-2 py-1.5 rounded-md transition-all focus:outline-none border border-slate-700"
                     >
                       <option value="" className="bg-slate-900 text-zinc-500">— elegir campo —</option>
                       {availableFields.map(field => (
-                        <option key={field} value={field} className="bg-slate-900 text-white">{(field || '').replace(/_/g, ' ').toUpperCase()}</option>
+                        <option key={field} value={field} className="bg-slate-900 text-zinc-50">{(field || '').replace(/_/g, ' ').toUpperCase()}</option>
                       ))}
                     </select>
                     <MultiSelect
@@ -1932,7 +1936,7 @@ export default function DashboardView({
                         </div>
                       </div>
                       <p className="text-zinc-400 text-sm font-medium">Monto de Créditos Originados</p>
-                      <h3 className="text-2xl font-bold text-white mt-1 truncate">{formatCurrency(celuAhoraCreditStats.totalMonto)}</h3>
+                      <h3 className="text-2xl font-bold text-zinc-50 mt-1 truncate">{formatCurrency(celuAhoraCreditStats.totalMonto)}</h3>
                       <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-wider">
                         {celuAhoraCreditStats.count.toLocaleString('es-AR')} créditos originados
                       </p>
@@ -1954,12 +1958,12 @@ export default function DashboardView({
                           {porMetodoEntries.map(([metodo, count]) => (
                             <div key={metodo} className="flex items-center justify-between gap-2">
                               <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{metodo}</span>
-                              <span className="text-base font-bold text-white">{count.toLocaleString('es-AR')}</span>
+                              <span className="text-base font-bold text-zinc-50">{count.toLocaleString('es-AR')}</span>
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <h3 className="text-2xl font-bold text-white mt-1">0</h3>
+                        <h3 className="text-2xl font-bold text-zinc-50 mt-1">0</h3>
                       )}
                     </div>
                   );
@@ -1987,7 +1991,7 @@ export default function DashboardView({
 
             {/* Insights & Chat */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <div className="bg-slate-900 rounded-2xl p-6 text-white shadow-xl h-[500px] flex flex-col relative overflow-hidden border border-slate-800">
+                  <div className="bg-slate-900 rounded-2xl p-6 text-zinc-50 shadow-xl h-[500px] flex flex-col relative overflow-hidden border border-slate-800">
                     <div className="absolute top-0 right-0 p-4 opacity-5">
                       <Sparkles className="w-20 h-20" />
                     </div>
@@ -2056,46 +2060,46 @@ export default function DashboardView({
                         <AreaChart data={processedChartData[idx]}>
                           <defs>
                             <linearGradient id={`color-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                              <stop offset="5%" stopColor={chartUi.primaryFill} stopOpacity={0.3}/>
+                              <stop offset="95%" stopColor={chartUi.primaryFill} stopOpacity={0}/>
                             </linearGradient>
                           </defs>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
-                          <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartUi.grid} />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} />
+                          <YAxis axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
                           <Tooltip
-                            contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#f1f5f9' }}
-                            itemStyle={{ color: '#3b82f6' }}
+                            contentStyle={{ backgroundColor: chartUi.tooltipBg, border: `1px solid ${chartUi.tooltipBorder}`, borderRadius: '8px', color: chartUi.tooltipText }}
+                            itemStyle={{ color: chartUi.primary }}
                             formatter={(value: any) => [formatChartValue(config.metric, Number(value)), config.metric.replace(/_/g, ' ')]}
                           />
-                          <Area type="monotone" dataKey="value" stroke="#3b82f6" fill={`url(#color-${idx})`} fillOpacity={1} strokeWidth={3} />
+                          <Area type="monotone" dataKey="value" stroke={chartUi.primary} fill={`url(#color-${idx})`} fillOpacity={1} strokeWidth={3} />
                         </AreaChart>
                       ) : config.type === 'BAR' ? (
                         <BarChart data={processedChartData[idx]}>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
-                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
-                          <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={chartUi.grid} />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} />
+                          <YAxis axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
                           <Tooltip
-                            contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#f1f5f9' }}
-                            itemStyle={{ color: '#6366f1' }}
+                            contentStyle={{ backgroundColor: chartUi.tooltipBg, border: `1px solid ${chartUi.tooltipBorder}`, borderRadius: '8px', color: chartUi.tooltipText }}
+                            itemStyle={{ color: chartUi.secondary }}
                             formatter={(value: any) => [formatChartValue(config.metric, Number(value)), config.metric.replace(/_/g, ' ')]}
                           />
-                          <Bar dataKey="value" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="value" fill={chartUi.secondary} radius={[4, 4, 0, 0]} />
                         </BarChart>
                       ) : config.type === 'SCATTER' ? (
                         <ScatterChart>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                          <XAxis dataKey="x" type="number" name="índice" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} />
-                          <YAxis dataKey="y" type="number" name={config.metric} axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
+                          <CartesianGrid strokeDasharray="3 3" stroke={chartUi.grid} />
+                          <XAxis dataKey="x" type="number" name="índice" axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} />
+                          <YAxis dataKey="y" type="number" name={config.metric} axisLine={false} tickLine={false} tick={{fill: chartUi.tick, fontSize: 10}} tickFormatter={(v: number) => formatChartValue(config.metric, v)} />
                           <ZAxis range={[40, 40]} />
                           <Tooltip
                             cursor={{ strokeDasharray: '3 3' }}
-                            contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '8px', color: '#f1f5f9' }}
+                            contentStyle={{ backgroundColor: chartUi.tooltipBg, border: `1px solid ${chartUi.tooltipBorder}`, borderRadius: '8px', color: chartUi.tooltipText }}
                             formatter={(value: any, name: any, props: any) => name === config.metric
                               ? [formatChartValue(config.metric, Number(value)), props.payload.name || name]
                               : [value, name]}
                           />
-                          <Scatter data={processedChartData[idx]} fill="#06b6d4" fillOpacity={0.7} />
+                          <Scatter data={processedChartData[idx]} fill={chartUi.scatter} fillOpacity={0.7} />
                         </ScatterChart>
                       ) : (
                         <PieChart>
@@ -2116,7 +2120,7 @@ export default function DashboardView({
           <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm overflow-hidden flex flex-col h-full">
             <div className="p-6 border-b border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-white">Detalle de Datos</h3>
+                <h3 className="font-bold text-zinc-50">Detalle de Datos</h3>
                 <p className="text-xs text-zinc-400">{filteredSales.length} registros filtrados</p>
               </div>
               <div className="flex items-center gap-2">
@@ -2152,7 +2156,7 @@ export default function DashboardView({
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-zinc-400 text-sm font-medium">
           <div className="flex items-center gap-2 opacity-50">
             <TrendingUp className="w-4 h-4" />
-            <span className="uppercase tracking-widest text-xs text-white">DataPulse Libgot Analytics</span>
+            <span className="uppercase tracking-widest text-xs text-zinc-50">DataPulse Libgot Analytics</span>
           </div>
           
           <div className="flex flex-wrap justify-center gap-8 text-zinc-400 text-xs font-bold uppercase tracking-widest">
