@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculadora Break-Even</title>
+  <!-- Tema antes de pintar (misma clave que la app: datapulse-theme) -->
+  <script>
+    try { if (localStorage.getItem('datapulse-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
   <style>
     /* ===== VARIABLES — DARK THEME ===== */
     :root {
@@ -33,9 +37,71 @@
       --gray-700: #cbd5e0;
       --gray-800: #e2e8f0;
       --gray-900: #ffffff;
+      /* Tonos que antes estaban fijos en el CSS/JS (mismo hex) */
+      --primary-border:   #2b4f80;
+      --success-border:   #276749;
+      --warning-border:   #744210;
+      --danger-border:    #4a1515;
+      --purple-border:    #3d2d6e;
+      --purple-input-bg:  #1e1040;
+      --purple-surface:   #1a1530;
+      --surface-3:        #12172a;
+      --success-row:      #1e2a1e;
+      --primary-ring:     rgba(99,179,237,.15);
+      --purple-ring:      rgba(183,148,244,.15);
+      --data-primary:       #63b3ed;  /* = --primary: datos y categoría "Base" (en claro quedan azules) */
+      --data-primary-light: #1e3a5f;  /* = --primary-light */
       --radius:   10px;
       --shadow-sm: 0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
       --shadow-md: 0 4px 12px rgba(0,0,0,.4), 0 2px 4px rgba(0,0,0,.3);
+    }
+
+    /* ===== VARIABLES — LIGHT THEME (clase `light` en <html>) =====
+       Paleta de Anticipo, mismo criterio que la app: fondo menta, tarjetas blancas, texto verde
+       oscuro y gris de marca; el acento (--primary) es verde de marca y los datos (--data-primary,
+       --success, --warning, --danger) conservan su semántica. */
+    html.light {
+      --primary:        #0D5C38;  /* verde de marca: texto 8,1:1; pestaña activa con texto blanco 8,1:1 */
+      --primary-dark:   #0D4029;  /* verde oscuro de marca */
+      --primary-light:  #E8F7F0;  /* tinte del verde brillante */
+      --success:        #15803d;  /* green-700 (dato positivo): 5,0:1 */
+      --success-light:  #dcfce7;  /* green-100 */
+      --warning:        #c2410c;  /* orange-700 */
+      --warning-light:  #ffedd5;  /* orange-100 */
+      --danger:         #dc2626;  /* red-600 */
+      --danger-light:   #fee2e2;  /* red-100 */
+      --purple:         #7c3aed;  /* violet-600 */
+      --purple-light:   #ede9fe;  /* violet-100 */
+      --bg:             #F3F9F7;  /* menta de marca */
+      --surface:        #FFFFFF;
+      --surface-2:      #F8FBFA;
+      --border:         #E4EFEA;
+      --border-light:   #EEF5F2;
+      --gray-50:  #F8FBFA;
+      --gray-100: #EEF5F2;
+      --gray-200: #1A3328;        /* solo se usa como texto (hover de pestañas) */
+      --gray-300: #3F4A45;        /* solo se usa como texto (h4 del desglose) */
+      --gray-400: #727171;        /* texto tenue (labels, th, notas): 4,9:1 sobre blanco */
+      --gray-500: #5E5D5D;        /* gris de marca */
+      --gray-600: #3F4A45;
+      --gray-700: #1A3328;
+      --gray-800: #0D4029;        /* verde oscuro de marca */
+      --gray-900: #092C25;        /* verde muy oscuro de marca */
+      --primary-border:   #B7E9D1;  /* tinte del verde brillante */
+      --success-border:   #bbf7d0;  /* green-200 */
+      --warning-border:   #fed7aa;  /* orange-200 */
+      --danger-border:    #fecaca;  /* red-200 */
+      --purple-border:    #ddd6fe;  /* violet-200 */
+      --purple-input-bg:  #f5f3ff;  /* violet-50 */
+      --purple-surface:   #f5f3ff;  /* violet-50 */
+      --surface-3:        #F3F9F7;  /* menta de marca */
+      --success-row:      #f0fdf4;  /* green-50 */
+      --primary-ring:     rgba(16,149,87,.25);  /* #109557, el verde del foco de la app */
+      --purple-ring:      rgba(124,58,237,.15);
+      --data-primary:       #2563eb;  /* datos y categoría "Base": quedan azules (no son marca) */
+      --data-primary-light: #dbeafe;
+      --shadow-sm: 0 1px 3px rgba(9,44,37,.08), 0 1px 2px rgba(9,44,37,.06);
+      --shadow-md: 0 4px 12px rgba(9,44,37,.10), 0 2px 4px rgba(9,44,37,.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,8 +132,34 @@
     .header-text p  { font-size: .72rem; color: var(--gray-500); margin-top: 2px; }
     .header-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .hbadge { padding: 4px 12px; border-radius: 20px; font-size: .65rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
-    .hbadge-blue { background: #1e3a5f; color: #63b3ed; border: 1px solid #2b4f80; }
-    .hbadge-green { background: #1a3028; color: #68d391; border: 1px solid #276749; }
+    .hbadge-blue { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .hbadge-green { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+    .header-right { display: flex; gap: 8px; align-items: center; }
+
+    /* Botón sol/luna (mismo estilo que el de la app) */
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--gray-500);
+      transition: color .15s, background .15s;
+    }
+    .theme-toggle:hover { color: var(--gray-800); background: var(--border-light); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-toggle .icon-moon { display: none; }
+    html.light .theme-toggle .icon-sun { display: none; }
+    html.light .theme-toggle .icon-moon { display: block; }
+
+    /* Header en claro: degradado blanco y logo oscuro (en oscuro sigue invertido a blanco) */
+    html.light .header { background: linear-gradient(135deg, #FFFFFF 0%, #F3F9F7 100%); color: var(--gray-900); }
+    /* Botones e indicadores de acento fijos (#2b6cb0, interfaz): en claro, verde de marca con texto blanco */
+    html.light .btn-primary { background: #0B7444; }                         /* 5,8:1 */
+    html.light .btn-primary:hover { background: #0C7F4A; }
+    html.light .amort-btn.active { background: #0B7444; border-color: #0B7444; }
+    html.light .f-num:not(.purple) { background: #0B7444; }
+    html.light .header-logo { filter: brightness(0); opacity: .8; }
+    html.light .header-logo-text,
+    html.light .header-text h1 { color: var(--gray-900); }
 
     .container { max-width: 1220px; margin: 0 auto; padding: 1.75rem 1.25rem 2.5rem; }
 
@@ -113,18 +205,18 @@
     input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
     input[type="number"]:focus {
       outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99,179,237,.15); background: #1a2035;
+      box-shadow: 0 0 0 3px var(--primary-ring); background: var(--gray-100);
     }
     input.derived {
       border-color: var(--purple);
-      background: #1e1040;
+      background: var(--purple-input-bg);
       color: var(--purple);
       font-weight: 700;
     }
     input.derived:focus {
       border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(183,148,244,.15);
-      background: #1e1040;
+      box-shadow: 0 0 0 3px var(--purple-ring);
+      background: var(--purple-input-bg);
     }
     input.has-pre  { padding-left: 1.8rem; }
     input.has-suf  { padding-right: 2rem; }
@@ -153,7 +245,7 @@
 
     .warn-box {
       display: none; background: var(--warning-light);
-      border: 1px solid #744210; border-radius: 8px;
+      border: 1px solid var(--warning-border); border-radius: 8px;
       padding: .65rem 1rem; font-size: .82rem; color: var(--warning); margin-top: .85rem;
     }
 
@@ -177,7 +269,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 1.1rem 1.2rem; border-left: 4px solid var(--border);
     }
-    .res-card.hl  { border-left-color: var(--primary); background: linear-gradient(135deg,#1a1f35,#1e3a5f); }
+    .res-card.hl  { border-left-color: var(--primary); background: linear-gradient(135deg,var(--surface),var(--primary-light)); }
     .res-card.ok  { border-left-color: var(--success); }
     .res-card.bad { border-left-color: var(--danger);  }
     .res-label { font-size: .67rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem; }
@@ -189,8 +281,8 @@
 
     /* ===== INDICADORES DE TASA ===== */
     .tasas-section {
-      background: linear-gradient(135deg, #1a1530 0%, #1a1f35 100%);
-      border: 1px solid #3d2d6e;
+      background: linear-gradient(135deg, var(--purple-surface) 0%, var(--surface) 100%);
+      border: 1px solid var(--purple-border);
       border-radius: var(--radius);
       padding: 1.2rem;
       margin-top: 1rem;
@@ -204,15 +296,15 @@
     .tasas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: .7rem; }
     .tasa-card {
       background: var(--surface-2); border-radius: 8px; padding: .85rem;
-      border: 1px solid #3d2d6e;
+      border: 1px solid var(--purple-border);
     }
     .tasa-label { font-size: .63rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .3rem; }
-    .tasa-value { font-size: 1.2rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .tasa-value { font-size: 1.2rem; font-weight: 800; color: var(--gray-900); line-height: 1.2; }
     .tasa-note  { font-size: .63rem; color: var(--gray-400); margin-top: .2rem; }
     .tasas-disclaimer {
       font-size: .66rem; color: var(--gray-400);
       margin-top: .75rem; line-height: 1.5;
-      border-top: 1px solid #3d2d6e; padding-top: .65rem;
+      border-top: 1px solid var(--purple-border); padding-top: .65rem;
     }
 
     /* ===== AMORTIZACIÓN ===== */
@@ -228,7 +320,7 @@
       padding: .5rem .75rem; background: var(--surface-2); border-radius: 6px;
       border-left: 3px solid var(--primary);
     }
-    #tbAmort tfoot tr { background: #1e3a5f; font-weight: 700; }
+    #tbAmort tfoot tr { background: var(--primary-light); font-weight: 700; }
     #tbAmort tfoot td { border-top: 2px solid var(--primary); }
 
     /* ===== TABLES ===== */
@@ -239,19 +331,19 @@
     th:first-child { text-align: left; }
     td { padding: .6rem 1rem; text-align: right; color: var(--gray-700); border-top: 1px solid var(--border-light); }
     td:first-child { text-align: left; font-weight: 500; }
-    tbody tr:hover { background: #1a2035; }
-    tr.base-row { background: #1e3a5f; font-weight: 700; color: #fff; }
+    tbody tr:hover { background: var(--gray-100); }
+    tr.base-row { background: var(--primary-light); font-weight: 700; color: var(--gray-900); }
 
     /* ===== ESCALERA DE MORA ===== */
-    tr.mora-breakeven { background: #1e3a5f; font-weight: 700; }
+    tr.mora-breakeven { background: var(--primary-light); font-weight: 700; }
     tr.mora-breakeven td { border-top: 2px solid var(--primary); border-bottom: 2px solid var(--primary); }
     .mora-badge {
       display: inline-block; padding: .18rem .55rem; border-radius: 99px;
       font-size: .7rem; font-weight: 700; white-space: nowrap;
     }
-    .mora-badge.verde    { background: #1a3028; color: #68d391; }
-    .mora-badge.amarillo { background: #2d200a; color: #f6ad55; }
-    .mora-badge.rojo     { background: #2d1515; color: #fc8181; }
+    .mora-badge.verde    { background: var(--success-light); color: var(--success); }
+    .mora-badge.amarillo { background: var(--warning-light); color: var(--warning); }
+    .mora-badge.rojo     { background: var(--danger-light); color: var(--danger); }
 
     /* ===== SENSITIVITY ===== */
     .sens-ctrl { display: flex; gap: .85rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
@@ -267,17 +359,17 @@
     .chart-header { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .chart-header strong { font-size: .85rem; color: var(--gray-700); }
     .badge { display: inline-flex; align-items: center; padding: .18rem .5rem; border-radius: 5px; font-size: .67rem; font-weight: 700; }
-    .badge-blue { background: #1e3a5f; color: #63b3ed; }
+    .badge-blue { background: var(--data-primary-light); color: var(--data-primary); }
     canvas { display: block; max-width: 100%; }
 
     /* ===== SCENARIOS ===== */
     .scen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.1rem; }
     .scen-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; border-top: 3px solid var(--border); }
-    .scen-card.sc-base { border-top-color: var(--primary); }
+    .scen-card.sc-base { border-top-color: var(--data-primary); }
     .scen-card.sc-opt  { border-top-color: var(--success); }
     .scen-card.sc-str  { border-top-color: var(--danger);  }
     .scen-title { font-size: .85rem; font-weight: 700; margin-bottom: .6rem; }
-    .scen-title.sc-base { color: var(--primary); }
+    .scen-title.sc-base { color: var(--data-primary); }
     .scen-title.sc-opt  { color: var(--success); }
     .scen-title.sc-str  { color: var(--danger);  }
     .scen-note { font-size: .69rem; color: var(--gray-400); margin-bottom: .55rem; }
@@ -293,7 +385,7 @@
     .f-num { background: #2b6cb0; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; flex-shrink: 0; }
     .f-num.purple { background: #553c9a; }
     .f-name { font-size: .8rem; font-weight: 600; color: var(--gray-700); margin-bottom: .18rem; }
-    .f-eq { font-family: 'Courier New', monospace; font-size: .76rem; color: var(--primary); background: #1e3a5f; padding: .18rem .4rem; border-radius: 4px; display: inline-block; }
+    .f-eq { font-family: 'Courier New', monospace; font-size: .76rem; color: var(--primary); background: var(--primary-light); padding: .18rem .4rem; border-radius: 4px; display: inline-block; }
     .f-eq.purple { color: var(--purple); background: var(--purple-light); }
     .f-note { font-size: .7rem; color: var(--gray-400); margin-top: .2rem; }
 
@@ -302,7 +394,7 @@
     .guide-card h3 { font-size: .9rem; font-weight: 700; color: var(--gray-700); margin-bottom: .5rem; margin-top: .9rem; }
     .guide-card h3:first-child { margin-top: 0; }
     .guide-card p { font-size: .82rem; color: var(--gray-600); margin-bottom: .5rem; line-height: 1.65; }
-    .tip { display: flex; gap: .7rem; background: #1e3a5f; border-left: 3px solid var(--primary); padding: .7rem .9rem; border-radius: 0 8px 8px 0; margin: .6rem 0; font-size: .81rem; color: var(--gray-700); }
+    .tip { display: flex; gap: .7rem; background: var(--primary-light); border-left: 3px solid var(--primary); padding: .7rem .9rem; border-radius: 0 8px 8px 0; margin: .6rem 0; font-size: .81rem; color: var(--gray-700); }
     .tip-icon { font-size: 1rem; flex-shrink: 0; }
 
     /* ===== STRESS COMBINADO ===== */
@@ -328,8 +420,8 @@
       border-radius: 5px; min-width: 52px; text-align: center;
       transition: background .15s, color .15s;
     }
-    .stress-pct-badge.pos  { background: #1a3028; color: #68d391; }
-    .stress-pct-badge.neg  { background: #2d1515; color: #fc8181; }
+    .stress-pct-badge.pos  { background: var(--success-light); color: var(--success); }
+    .stress-pct-badge.neg  { background: var(--danger-light); color: var(--danger); }
     .stress-pct-badge.zero { background: var(--border); color: var(--gray-500); }
     .stress-values {
       display: flex; gap: .4rem; align-items: center;
@@ -337,7 +429,7 @@
     }
     .stress-val-base  { color: var(--gray-500); }
     .stress-arrow     { color: var(--gray-400); font-size: .65rem; }
-    .stress-val-new   { color: #fff; font-weight: 700; }
+    .stress-val-new   { color: var(--gray-900); font-weight: 700; }
     input[type="range"] {
       -webkit-appearance: none; appearance: none;
       width: 100%; height: 4px; border-radius: 2px;
@@ -346,13 +438,13 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none; width: 16px; height: 16px;
       border-radius: 50%; background: var(--primary);
-      border: 2px solid #0f1117; cursor: pointer;
+      border: 2px solid var(--bg); cursor: pointer;
       transition: background .15s, transform .1s;
     }
     input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
     input[type="range"]::-moz-range-thumb {
       width: 16px; height: 16px; border-radius: 50%;
-      background: var(--primary); border: 2px solid #0f1117;
+      background: var(--primary); border: 2px solid var(--bg);
       cursor: pointer;
     }
     .stress-reset {
@@ -363,7 +455,7 @@
     .stress-reset:hover { color: var(--primary); }
 
     .stress-summary {
-      background: #12172a; border: 1px solid var(--border);
+      background: var(--surface-3); border: 1px solid var(--border);
       border-radius: 8px; padding: 1rem 1.25rem;
       display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: .75rem; align-items: center;
@@ -616,7 +708,7 @@
   /* ── Mora section inside universo ── */
   .cv-mora-section {
     margin-top:.55rem; padding:.5rem .7rem;
-    background:var(--danger-light); border:1px solid #4a1515;
+    background:var(--danger-light); border:1px solid var(--danger-border);
     border-radius:7px;
   }
   .cv-mora-title {
@@ -648,9 +740,20 @@
       <p>Analizá cuánta mora podés soportar antes del punto de equilibrio y qué variable mueve más tu rentabilidad</p>
     </div>
   </div>
-  <div class="header-badges">
-    <span class="hbadge hbadge-blue">📊 Análisis</span>
-    <span class="hbadge hbadge-green">⚡ Tiempo real</span>
+  <div class="header-right">
+    <div class="header-badges">
+      <span class="hbadge hbadge-blue">📊 Análisis</span>
+      <span class="hbadge hbadge-green">⚡ Tiempo real</span>
+    </div>
+    <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleTheme()"
+            aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar a modo claro">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    </button>
   </div>
 </header>
 
@@ -811,12 +914,12 @@
     <div class="section-title">📈 Resultados principales</div>
 
     <div id="stressBanner" style="display:none;margin-bottom:.85rem;padding:.55rem 1rem;
-         background:#2d200a;border:1px solid #744210;border-radius:8px;
-         font-size:.78rem;color:#f6ad55;font-weight:600;display:none;
+         background:var(--warning-light);border:1px solid var(--warning-border);border-radius:8px;
+         font-size:.78rem;color:var(--warning);font-weight:600;display:none;
          align-items:center;gap:.5rem;">
       ⚡ <span id="stressBannerTxt">Modo stress activo — resultados reflejan el escenario combinado del slider</span>
-      <button onclick="resetAllStress()" style="margin-left:auto;background:none;border:1px solid #744210;
-              color:#f6ad55;border-radius:5px;padding:.2rem .6rem;cursor:pointer;font-size:.72rem;font-weight:700">
+      <button onclick="resetAllStress()" style="margin-left:auto;background:none;border:1px solid var(--warning-border);
+              color:var(--warning);border-radius:5px;padding:.2rem .6rem;cursor:pointer;font-size:.72rem;font-weight:700">
         ↺ Limpiar stress
       </button>
     </div>
@@ -1666,7 +1769,7 @@ function renderPrincipal(inp, res) {
   let html = '';
   html += rowsIngresos.map(r => fmtRow(r)).join('');
   html += rowsCostos.map(r => fmtRow(r)).join('');
-  html += `<tr style="font-weight:700;background:#1e3a5f">
+  html += `<tr style="font-weight:700;background:var(--primary-light)">
     <td>📊 Resultado antes de mora e impuestos</td>
     <td class="${resClass}">${fmtM(res.resultado)}</td>
     <td class="${resClass}">${fmtM(res.resultado / cred)}</td>
@@ -1674,7 +1777,7 @@ function renderPrincipal(inp, res) {
   </tr>`;
   html += `<tr><td colspan="4" style="padding:.3rem 1rem;font-size:.72rem;font-weight:600;color:var(--gray-400);background:var(--gray-50);text-transform:uppercase;letter-spacing:.05em">Impuestos</td></tr>`;
   html += rowsImpuestos.map(r => fmtRow(r)).join('');
-  html += `<tr style="font-weight:800;background:#1a3028;border-top:2px solid var(--success)">
+  html += `<tr style="font-weight:800;background:var(--success-light);border-top:2px solid var(--success)">
     <td style="color:var(--success)">💵 Flujo libre (antes de mora)</td>
     <td class="${flujClass}" style="font-size:1.05rem">${fmtM(res.flujoLibre)}</td>
     <td class="${flujClass}">${fmtM(res.flujoLibre / cred)}</td>
@@ -1781,9 +1884,9 @@ function renderAmort() {
 
   document.getElementById('tbAmortBody').innerHTML = rows.map(r => `
     <tr>
-      <td style="text-align:center;font-weight:600;color:var(--primary)">${r.n}</td>
+      <td style="text-align:center;font-weight:600;color:var(--data-primary)">${r.n}</td>
       <td>${fmtM(r.saldoIni)}</td>
-      <td style="color:var(--primary)">${fmtM(r.cap)}</td>
+      <td style="color:var(--data-primary)">${fmtM(r.cap)}</td>
       <td style="color:#b45309">${fmtM(r.int)}</td>
       <td style="font-weight:700">${fmtM(r.cuota)}</td>
       <td style="color:var(--gray-500)">${fmtM(r.saldoFin)}</td>
@@ -1792,7 +1895,7 @@ function renderAmort() {
   document.getElementById('tbAmortFoot').innerHTML = `
     <tr>
       <td colspan="2">📊 Totales</td>
-      <td style="color:var(--primary)">${fmtM(totCap)}</td>
+      <td style="color:var(--data-primary)">${fmtM(totCap)}</td>
       <td style="color:#b45309">${fmtM(totInt)}</td>
       <td style="font-weight:700">${fmtM(totCuota)}</td>
       <td>—</td>
@@ -2259,7 +2362,7 @@ function appendCvPostMoraToSidebar() {
   const cls = postMora >= 0 ? 'pos' : 'neg';
   const row = document.createElement('tr');
   row.id = 'cv-postmora-sidebar-row';
-  row.style.cssText = 'font-weight:800;background:#1e2a1e;border-top:2px solid var(--warning)';
+  row.style.cssText = 'font-weight:800;background:var(--success-row);border-top:2px solid var(--warning)';
   row.innerHTML = `
     <td style="color:var(--warning)">💵 Flujo libre (después de mora)</td>
     <td class="${cls}" style="font-size:1.05rem">${fmtM(postMora)}</td>
@@ -2600,7 +2703,7 @@ function renderCicloVida() {
     });
 
     if (univs.length > 1) {
-      html += `<tr style="background:#12172a;font-weight:700;font-size:.78em">
+      html += `<tr style="background:var(--surface-3);font-weight:700;font-size:.78em">
         <td>C${n} subtotal</td><td></td>
         <td>${univs.reduce((s,u)=>s+(u.cantCreditos||0),0).toLocaleString('es-AR')}</td>
         <td>${fmtM(subCap)}</td><td>${fmtM(subInt)}</td><td>${fmtM(subCS)}</td>
@@ -2673,6 +2776,45 @@ window.addEventListener('load', () => {
 });
 
 window.addEventListener('resize', () => actualizarSens());
+</script>
+
+<!-- Tema claro/oscuro: misma clave que la app (datapulse-theme) -->
+<script>
+(function () {
+  var KEY = 'datapulse-theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+
+  function syncButton() {
+    var isLight = root.classList.contains('light');
+    var label = isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-pressed', String(isLight));
+  }
+
+  function apply(theme) {
+    root.classList.toggle('light', theme === 'light');
+    syncButton();
+  }
+
+  window.toggleTheme = function () {
+    var next = root.classList.contains('light') ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  };
+
+  // Cambio de tema desde otra pestaña (la app u otra herramienta).
+  // key === null: se limpió el storage → vuelve al oscuro por defecto.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY && e.key !== null) return;
+    var value = null;
+    try { value = localStorage.getItem(KEY); } catch (err) {}
+    apply(value === 'light' ? 'light' : 'dark');
+  });
+
+  syncButton();
+})();
 </script>
 
 </body>
